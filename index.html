@@ -268,10 +268,11 @@ else if(SCRIPT_URL)Promise.race([post("register",rg),new Promise((_,r)=>setTimeo
 
 /* ---------- player ---------- */
 let cur=-1,si=0,st=0,playing=false,raf=0,last=0,voice=null,useVoice=false,speaking=0,watched=0;
-function pickVoice(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=vs.find(v=>/^ms[-_]/i.test(v.lang))||vs.find(v=>/malay|melayu/i.test(v.name))||null;$("vo").textContent=voice?("Suara: "+(useVoice?"ON":"OFF")):"Sari kata";$("vo").disabled=!voice}
+let AUD=null,au=null,aMuted=false;
+function pickVoice(){if(AUD){$("vo").disabled=false;$("vo").textContent="Suara: "+(aMuted?"OFF":"ON");return}const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=vs.find(v=>/^ms[-_]/i.test(v.lang))||vs.find(v=>/malay|melayu/i.test(v.name))||null;$("vo").textContent=voice?("Suara: "+(useVoice?"ON":"OFF")):"Sari kata";$("vo").disabled=!voice}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(text){if(!useVoice||!voice)return;speechSynthesis.cancel();speaking=0;text.split(/(?<=[.;])\s+/).flatMap(chunk).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.onstart=()=>{$("cap").textContent=p};u.voice=voice;u.lang=voice.lang;u.rate=1;speaking++;u.onend=u.onerror=()=>{speaking=Math.max(0,speaking-1)};speechSynthesis.speak(u)})}
-function hush(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=0}
+function speak(text){if(AUD){const id=TOPICS[cur].k+(si+1);if(au)au.pause();au=null;speaking=0;if(!AUD[id])return;au=new Audio("audio/"+id+".mp3");au.muted=aMuted;speaking=1;au.onended=au.onerror=()=>{speaking=0};au.play().catch(()=>{speaking=0});return}if(!useVoice||!voice)return;speechSynthesis.cancel();speaking=0;text.split(/(?<=[.;])\s+/).flatMap(chunk).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.onstart=()=>{$("cap").textContent=p};u.voice=voice;u.lang=voice.lang;u.rate=1;speaking++;u.onend=u.onerror=()=>{speaking=Math.max(0,speaking-1)};speechSynthesis.speak(u)})}
+function hush(){if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();speaking=0}
 function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;watched=0;playing=false;renderScene();ov("Video "+(i+1)+": "+TOPICS[i].t,"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. Video tidak boleh dipercepat atau dilangkau. Video akan berhenti jika anda menukar tab.","Mula tonton");show("vPlay")}
 function ov(t,p,b){$("ovT").textContent=t;$("ovP").textContent=p;$("ovB").textContent=b;$("ov").classList.remove("hide")}
 function renderScene(){const T=TOPICS[cur],x=T.s[si],n=x.p.length;
@@ -279,11 +280,11 @@ $("kick").textContent="Topik "+T.k+" · Babak "+(si+1)+" / "+T.s.length;$("sTitl
 $("pts").innerHTML=x.p.map((p,j)=>`<li class="${x.w?"warn":""}" data-at="${(0.8+j*Math.min(4,(x.d-2)/Math.max(1,n))).toFixed(1)}">${esc(p)}</li>`).join("");
 $("art").innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(x.t)}">${ART[x.a]()}</svg>`;$("cap").textContent=x.c[0];tick(0)}
 function tick(dt){const T=TOPICS[cur],x=T.s[si];st+=dt;
-if(!(useVoice&&voice)){const f=st/Math.max(1,x.d-1.5),k=x.cw.findIndex(w=>f<w);const c=x.c[k<0?x.c.length-1:k];if($("cap").textContent!==c)$("cap").textContent=c}
+if(!(useVoice&&voice)||AUD){const f=AUD&&au&&au.duration?au.currentTime/au.duration:st/Math.max(1,x.d-1.5),k=x.cw.findIndex(w=>f<w);const c=x.c[k<0?x.c.length-1:k];if($("cap").textContent!==c)$("cap").textContent=c}
 document.querySelectorAll("#scene [data-at]").forEach(el=>el.classList.toggle("on",st>=+el.dataset.at));
 const before=T.s.slice(0,si).reduce((a,y)=>a+y.d,0),tot=tDur(T),el=before+Math.min(st,x.d);
 $("barI").style.width=(el/tot*100).toFixed(2)+"%";$("tm").textContent=fmt(el)+" / "+fmt(tot);
-if(st>=x.d&&!(useVoice&&speaking>0)){if(si<T.s.length-1){si++;st=0;renderScene();speak(T.s[si].v)}else finish()}}
+if(st>=x.d&&!((AUD||useVoice)&&speaking>0)){if(si<T.s.length-1){si++;st=0;renderScene();speak(T.s[si].v)}else finish()}}
 function loop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;watched+=dt;tick(dt);raf=requestAnimationFrame(loop)}
 function play(){if(playing)return;playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";st=0;renderScene();speak(TOPICS[cur].s[si].v);last=performance.now();raf=requestAnimationFrame(loop)}
 function pause(msg){if(!playing)return;playing=false;cancelAnimationFrame(raf);hush();$("stage").classList.add("paused");$("pp").textContent="Main";ov("Video dijeda",msg||"Tekan Sambung untuk meneruskan. Babak semasa akan dimainkan semula dari awal.","Sambung")}
@@ -291,7 +292,7 @@ function finish(){playing=false;cancelAnimationFrame(raf);hush();S.v[cur]={seles
 const nx=cur+1<TOPICS.length;ov("Video "+(cur+1)+" selesai",nx?"Teruskan ke video seterusnya.":"Kelima-lima video selesai. Anda kini boleh menjawab kuiz.",nx?"Video seterusnya":"Ke kuiz");$("ovB").dataset.next="1"}
 $("ovB").addEventListener("click",()=>{if($("ovB").dataset.next){delete $("ovB").dataset.next;if(cur+1<TOPICS.length)open(cur+1);else quiz();return}play()});
 $("pp").addEventListener("click",()=>playing?pause():play());
-$("vo").addEventListener("click",()=>{if(!voice)return;useVoice=!useVoice;pickVoice();if(!useVoice)hush();else if(playing){st=0;renderScene();speak(TOPICS[cur].s[si].v)}});
+$("vo").addEventListener("click",()=>{if(AUD){aMuted=!aMuted;if(au)au.muted=aMuted;pickVoice();return}if(!voice)return;useVoice=!useVoice;pickVoice();if(!useVoice)hush();else if(playing){st=0;renderScene();speak(TOPICS[cur].s[si].v)}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause("Video berhenti kerana anda meninggalkan tab ini. Tekan Sambung untuk meneruskan.")});
 $("back").addEventListener("click",()=>{playing=false;cancelAnimationFrame(raf);hush();home()});
 
@@ -312,6 +313,7 @@ if(s==="fail"){const b=document.createElement("button");b.className="btn";b.text
 function result(){const r=S.res;$("cName").textContent=S.nama;$("cKlinik").textContent=S.klinik;$("cScore").textContent=r.sc+" / 10";$("cDate").textContent=new Date(r.masa).toLocaleString("ms-MY");syncNote();
 $("review").innerHTML=QUIZ.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<div class="opt ${j===x.c?"right":j===r.ans[i]?"wrong":""}">${j===x.c?"✓":j===r.ans[i]?"✗":"·"} ${esc(o)}</div>`).join("")}</div>`).join("");show("vDone");if(r.sync==="fail"||r.sync==="pending")send()}
 
+fetch("audio/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;AUD=m;hush();useVoice=false;TOPICS.forEach(T=>T.s.forEach((x,i)=>{const d=+m[T.k+(i+1)];if(d)x.d=Math.max(6,Math.ceil(d+1.5))}));pickVoice();if(!$("vHome").classList.contains("hide"))home()}).catch(()=>{});
 if(!S.nama)show("vReg");else if(S.res)result();else home();
 }
 </script>
