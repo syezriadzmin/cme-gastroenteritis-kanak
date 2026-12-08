@@ -96,6 +96,7 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 <p class="lead">CME ini mengandungi lima video animasi pendek berdasarkan panduan pendidikan kesihatan KKM, diikuti kuiz 10 soalan. Sila daftar dahulu.</p>
 <form id="fReg" autocomplete="on">
 <label for="nama">Nama penuh</label><input type="text" id="nama" name="name" required maxlength="120" placeholder="Seperti dalam kad pengenalan">
+<p class="note" style="margin:6px 0 0">Sila tulis nama dan klinik yang sama jika anda membuka semula CME ini. Setiap peserta direkod sekali sahaja.</p>
 <label for="klinik">Klinik Kesihatan</label><input type="text" id="klinik" name="organization" required maxlength="120" placeholder="Contoh: Klinik Kesihatan Bandar Baru">
 <div class="err" id="regErr"></div>
 <div class="row"><button class="btn" type="submit">Daftar dan mula</button></div>
@@ -258,8 +259,12 @@ show("vHome")}
 $("lessons").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b&&!b.disabled)open(+b.dataset.i)});
 $("fReg").addEventListener("submit",e=>{e.preventDefault();const n=$("nama").value.trim().replace(/\s+/g," "),k=$("klinik").value.trim().replace(/\s+/g," ");
 if(n.length<3||k.length<3){$("regErr").textContent="Sila isi nama penuh dan nama klinik.";return}
-S={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),nama:n,klinik:k,mula:new Date().toISOString(),v:{}};save();
-const rg={id:S.id,nama:n,klinik:k};if(GAS)google.script.run.withFailureHandler(()=>{}).register(rg);else if(SCRIPT_URL)post("register",rg).catch(()=>{});home()});
+const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),rg={id,nama:n,klinik:k};
+const go=()=>{S={id,nama:n,klinik:k,mula:new Date().toISOString(),v:{}};save();home()};
+const chk=j=>{btn.disabled=false;btn.textContent="Daftar dan mula";if(j&&j.sudah){$("regErr").textContent="Rekod "+n+" ("+k+") sudah ada: kuiz telah dihantar sebelum ini dengan markah "+j.markah+"/10. Anda tidak perlu mengulang CME ini.";return}go()};
+const btn=e.submitter||document.querySelector("#fReg button");btn.disabled=true;btn.textContent="Menyemak...";$("regErr").textContent="";
+if(GAS)google.script.run.withSuccessHandler(chk).withFailureHandler(()=>chk(null)).register(rg);
+else if(SCRIPT_URL)Promise.race([post("register",rg),new Promise((_,r)=>setTimeout(r,15000))]).then(chk,()=>chk(null));else chk(null)});
 
 /* ---------- player ---------- */
 let cur=-1,si=0,st=0,playing=false,raf=0,last=0,voice=null,useVoice=false,speaking=0,watched=0;
@@ -299,9 +304,10 @@ const miss=ans.map((a,i)=>a<0?i+1:0).filter(Boolean);if(miss.length){$("qErr").t
 const sc=ans.reduce((a,v,i)=>a+(v===QUIZ[i].c?1:0),0);S.res={ans,sc,masa:new Date().toISOString(),sync:"pending"};save();send();result()});
 function payload(){return{id:S.id,nama:S.nama,klinik:S.klinik,mula:S.mula,videos:TOPICS.map((_,i)=>S.v[i]||{}),jawapan:S.res.ans,markah:S.res.sc,hantar:S.res.masa}}
 function send(){const r=S.res;if(!GAS&&!SCRIPT_URL){r.sync="preview";save();syncNote();return}$("cSync").textContent="Menghantar keputusan...";
-if(!GAS){post("submit",payload()).then(()=>{r.sync="ok";save();syncNote()},()=>{r.sync="fail";save();syncNote()});return}
-google.script.run.withSuccessHandler(()=>{r.sync="ok";save();syncNote()}).withFailureHandler(()=>{r.sync="fail";save();syncNote()}).submitResult(payload())}
-function syncNote(){const s=S.res.sync,el=$("cSync");el.innerHTML="";el.textContent=s==="ok"?"Keputusan telah dihantar dan direkod.":s==="preview"?"Mod pratonton: keputusan tidak dihantar ke mana-mana.":s==="fail"?"Keputusan belum dihantar. ":"Menghantar keputusan...";
+const ok=j=>{r.sync="ok";if(j&&j.sudah){r.sudah=1;r.rasmi=j.markah}save();syncNote()};
+if(!GAS){post("submit",payload()).then(ok,()=>{r.sync="fail";save();syncNote()});return}
+google.script.run.withSuccessHandler(ok).withFailureHandler(()=>{r.sync="fail";save();syncNote()}).submitResult(payload())}
+function syncNote(){const s=S.res.sync,el=$("cSync");el.innerHTML="";el.textContent=s==="ok"?(S.res.sudah?"Rekod anda sudah ada sebelum ini. Markah rasmi yang direkod: "+S.res.rasmi+"/10.":"Keputusan telah dihantar dan direkod."):s==="preview"?"Mod pratonton: keputusan tidak dihantar ke mana-mana.":s==="fail"?"Keputusan belum dihantar. ":"Menghantar keputusan...";
 if(s==="fail"){const b=document.createElement("button");b.className="btn";b.textContent="Cuba hantar semula";b.onclick=send;el.appendChild(b)}}
 function result(){const r=S.res;$("cName").textContent=S.nama;$("cKlinik").textContent=S.klinik;$("cScore").textContent=r.sc+" / 10";$("cDate").textContent=new Date(r.masa).toLocaleString("ms-MY");syncNote();
 $("review").innerHTML=QUIZ.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<div class="opt ${j===x.c?"right":j===r.ans[i]?"wrong":""}">${j===x.c?"✓":j===r.ans[i]?"✗":"·"} ${esc(o)}</div>`).join("")}</div>`).join("");show("vDone");if(r.sync==="fail"||r.sync==="pending")send()}
