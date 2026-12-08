@@ -28,7 +28,7 @@ h2{font-size:22px;margin:0 0 8px;font-weight:900}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
 .lead{color:var(--mut);max-width:62ch;margin:0 0 18px}
 label{display:block;font-weight:800;margin:14px 0 6px}
-input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .btn{font:inherit;font-weight:800;font-size:16px;min-height:46px;padding:10px 22px;border-radius:99px;border:0;background:var(--teal);color:#fff;cursor:pointer}
 .btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:transparent;color:var(--teal2);border:2px solid var(--teal2)}
@@ -97,7 +97,7 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 <form id="fReg" autocomplete="on">
 <label for="nama">Nama penuh</label><input type="text" id="nama" name="name" required maxlength="120" placeholder="Seperti dalam kad pengenalan">
 <p class="note" style="margin:6px 0 0">Sila tulis nama dan klinik yang sama jika anda membuka semula CME ini. Setiap peserta direkod sekali sahaja.</p>
-<label for="klinik">Klinik Kesihatan</label><input type="text" id="klinik" name="organization" required maxlength="120" placeholder="Contoh: Klinik Kesihatan Bandar Baru">
+<label for="klinik">Klinik Kesihatan</label><select id="klinik" name="organization" required><option value="" disabled selected>Pilih klinik anda</option><option>Klinik Kesihatan Tapah</option><option>Klinik Kesihatan Bidor</option><option>Klinik Kesihatan Batu 17</option><option>Klinik Kesihatan Tapah Road</option><option>Klinik Kesihatan Temoh</option><option>Klinik Kesihatan Felda Besout</option><option>Klinik Kesihatan Sungkai</option><option>Klinik Kesihatan Trolak Selatan</option></select>
 <div class="err" id="regErr"></div>
 <div class="row"><button class="btn" type="submit">Daftar dan mula</button></div>
 </form>
@@ -258,7 +258,7 @@ $("goQuiz").disabled=!allDone();$("quizNote").textContent=allDone()?"Semua video
 show("vHome")}
 $("lessons").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b&&!b.disabled)open(+b.dataset.i)});
 $("fReg").addEventListener("submit",e=>{e.preventDefault();const n=$("nama").value.trim().replace(/\s+/g," "),k=$("klinik").value.trim().replace(/\s+/g," ");
-if(n.length<3||k.length<3){$("regErr").textContent="Sila isi nama penuh dan nama klinik.";return}
+if(n.length<3||!k){$("regErr").textContent="Sila isi nama penuh dan pilih klinik.";return}
 const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),rg={id,nama:n,klinik:k};
 const go=()=>{S={id,nama:n,klinik:k,mula:new Date().toISOString(),v:{}};save();home()};
 const chk=j=>{btn.disabled=false;btn.textContent="Daftar dan mula";if(j&&j.sudah){$("regErr").textContent="Rekod "+n+" ("+k+") sudah ada: kuiz telah dihantar sebelum ini dengan markah "+j.markah+"/10. Anda tidak perlu mengulang CME ini.";return}go()};
