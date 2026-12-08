@@ -1,15 +1,13 @@
 /**
  * CME Dalam Talian: Gastroenteritis Akut Kanak-Kanak
- * Google Apps Script backend. Paste into Extensions > Apps Script of a Google Sheet,
- * add an HTML file named "index" with the contents of index.html, then Deploy > Web app.
+ * Google Apps Script backend: Extensions > Apps Script of the record Sheet, then Deploy > Web app
+ * (Execute as: Me, Who has access: Anyone). Put the /exec URL into SCRIPT_URL in index.html.
  */
 var ANSWER_KEY = [1, 2, 2, 3, 3, 1, 1, 2, 0, 1]; // jawapan betul (indeks 0 = pilihan pertama)
 var TOPIK = ['A Basuh tangan', 'B Susu ibu/perahan', 'C Susu formula', 'D Makanan bayi', 'E Gastroenteritis akut'];
 
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('index')
-    .setTitle('CME Gastroenteritis Akut Kanak-Kanak')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  return ContentService.createTextOutput('CME backend aktif. Portal: https://syezriadzmin.github.io/cme-gastroenteritis-kanak/');
 }
 
 function doPost(e) {
