@@ -1,10 +1,10 @@
 # Jana suara latar CME menggunakan ElevenLabs (Windows PowerShell)
-# 1. Simpan API key ElevenLabs dalam fail: Documents\cme-voice\elevenlabs-key.txt
+# 1. Simpan API key ElevenLabs dalam fail: elevenlabs-key.txt (dalam folder yang sama dengan skrip ini, bersama narasi.json)
 # 2. Jalankan: powershell -ExecutionPolicy Bypass -File jana-suara.ps1 [-VoiceId <id>]
 param(
   [string]$VoiceId = "EXAVITQu4vr4xnSDxMaL",
   [string]$Model = "eleven_multilingual_v2",
-  [string]$Dir = "$env:USERPROFILE\Documents\cme-voice"
+  [string]$Dir = $PSScriptRoot
 )
 $ErrorActionPreference = "Stop"
 $keyFile = Join-Path $Dir "elevenlabs-key.txt"
