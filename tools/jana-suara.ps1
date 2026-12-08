@@ -16,7 +16,7 @@ New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 foreach ($it in $items) {
   $out = Join-Path $outDir ($it.id + ".mp3")
   if (Test-Path $out) { Write-Host "Ada: $($it.id)"; continue }
-  $body = @{ text = $it.text; model_id = $Model; language_code = "ms";
+  $body = @{ text = $it.text; model_id = $Model;
              voice_settings = @{ stability = 0.5; similarity_boost = 0.75; speed = 0.95 } } | ConvertTo-Json -Depth 4
   $bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
   Invoke-RestMethod -Method Post -Uri "https://api.elevenlabs.io/v1/text-to-speech/$VoiceId`?output_format=mp3_44100_128" `
