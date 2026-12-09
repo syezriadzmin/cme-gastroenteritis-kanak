@@ -67,6 +67,7 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 .ov{position:absolute;inset:0;background:rgba(6,45,45,.88);display:grid;place-items:center;text-align:center;padding:24px;z-index:3}
 .ov p{max-width:46ch;margin:0 auto 16px;color:#d7eeea}.ov h2{color:#fff;font-size:clamp(20px,3vw,30px)}
 .ov .btn{background:var(--sun);color:#3a2a00}
+#vid{display:none}.stage.vmode{grid-template-rows:auto auto;aspect-ratio:auto;min-height:0}.stage.vmode .scene,.stage.vmode .cap{display:none}.stage.vmode #vid{display:block;width:100%;aspect-ratio:16/9;background:#073f40}
 .paused *{animation-play-state:paused!important}
 @media(max-width:700px){.stage{aspect-ratio:auto;min-height:0}.scene{grid-template-columns:1fr;grid-template-rows:auto auto;align-items:start;padding:18px 16px}.art{order:-1}.art svg{max-height:170px}.cap{min-height:84px}.scene.img{padding-top:0}.pic{position:relative;inset:auto;order:-1;aspect-ratio:16/9;margin:0 -16px}.pic::after{background:linear-gradient(0deg,rgba(4,40,40,.7),rgba(4,40,40,0) 40%)}}
 /* art motion */
@@ -124,6 +125,7 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 <div class="stage" id="stage">
 <div class="scene" id="scene"><div><div class="kick" id="kick"></div><h2 id="sTitle"></h2><ul id="pts"></ul></div><div class="art" id="art"></div></div>
 <div class="cap" id="cap"></div>
+<video id="vid" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" preload="metadata"></video>
 <div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button></div>
 <div class="ov" id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="btn" id="ovB">Mula tonton</button></div></div>
 </div>
@@ -215,7 +217,7 @@ const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%6
 const words=s=>s.split(/\s+/).length;
 TOPICS.forEach(T=>T.s.forEach(x=>{x.d=Math.max(8,Math.round(words(x.v)/2.0)+3);x.c=x.v.split(/(?<=[.;])\s+/).flatMap(chunk);const L=x.v.length;let a=0;x.cw=x.c.map(c=>(a+=c.length+1)/L)}));
 function chunk(t){if(t.length<=170)return[t];const ps=t.split(/(?<=,)\s+/),out=[];let c="";ps.forEach(p=>{if(c&&(c+" "+p).length>150){out.push(c);c=p}else c=c?c+" "+p:p});if(c)out.push(c);return out}
-const tDur=T=>T.s.reduce((a,x)=>a+x.d,0);
+const tDur=T=>VID&&VID[T.k]?VID[T.k]:T.s.reduce((a,x)=>a+x.d,0);
 
 /* ---------- art ---------- */
 const bub=(n,x0,w,y)=>Array.from({length:n},(_,i)=>`<circle class="b" cx="${x0+((i*53)%w)}" cy="${y}" r="${6+(i*7)%12}" fill="none" stroke="#fff" stroke-width="2.5" style="animation-delay:${(i*0.45).toFixed(2)}s"/>`).join("");
@@ -273,12 +275,13 @@ else if(SCRIPT_URL)Promise.race([post("register",rg),new Promise((_,r)=>setTimeo
 
 /* ---------- player ---------- */
 let cur=-1,si=0,st=0,playing=false,raf=0,last=0,voice=null,useVoice=false,speaking=0,watched=0;
-let IMG=null,AUD=null,au=null,aMuted=false;
-function pickVoice(){if(AUD){$("vo").disabled=false;$("vo").textContent="Suara: "+(aMuted?"OFF":"ON");return}const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=vs.find(v=>/^ms[-_]/i.test(v.lang))||vs.find(v=>/malay|melayu/i.test(v.name))||null;$("vo").textContent=voice?("Suara: "+(useVoice?"ON":"OFF")):"Sari kata";$("vo").disabled=!voice}
+let VID=null,maxT=0,IMG=null,AUD=null,au=null,aMuted=false;
+function pickVoice(){if(AUD||VID){$("vo").disabled=false;$("vo").textContent="Suara: "+(aMuted?"OFF":"ON");return}const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=vs.find(v=>/^ms[-_]/i.test(v.lang))||vs.find(v=>/malay|melayu/i.test(v.name))||null;$("vo").textContent=voice?("Suara: "+(useVoice?"ON":"OFF")):"Sari kata";$("vo").disabled=!voice}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function speak(text){if(AUD){const id=TOPICS[cur].k+(si+1);if(au)au.pause();au=null;speaking=0;if(!AUD[id])return;au=new Audio("audio/"+id+".mp3");au.muted=aMuted;speaking=1;au.onended=au.onerror=()=>{speaking=0};au.play().catch(()=>{speaking=0});return}if(!useVoice||!voice)return;speechSynthesis.cancel();speaking=0;text.split(/(?<=[.;])\s+/).flatMap(chunk).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.onstart=()=>{$("cap").textContent=p};u.voice=voice;u.lang=voice.lang;u.rate=1;speaking++;u.onend=u.onerror=()=>{speaking=Math.max(0,speaking-1)};speechSynthesis.speak(u)})}
 function hush(){if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();speaking=0}
-function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;watched=0;playing=false;renderScene();ov("Video "+(i+1)+": "+TOPICS[i].t,"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. Video tidak boleh dipercepat atau dilangkau. Video akan berhenti jika anda menukar tab.","Mula tonton");show("vPlay")}
+const vm=()=>!!(VID&&cur>=0&&VID[TOPICS[cur].k]),V=$("vid");
+function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;watched=0;playing=false;maxT=0;$("stage").classList.toggle("vmode",vm());if(vm()){V.src="video/Topik-"+TOPICS[i].k+".mp4";V.muted=aMuted;vbar()}else{V.removeAttribute("src");renderScene()}ov("Video "+(i+1)+": "+TOPICS[i].t,"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. Video tidak boleh dipercepat atau dilangkau. Video akan berhenti jika anda menukar tab.","Mula tonton");show("vPlay")}
 function ov(t,p,b){$("ovT").textContent=t;$("ovP").textContent=p;$("ovB").textContent=b;$("ov").classList.remove("hide")}
 function renderScene(){const T=TOPICS[cur],x=T.s[si],n=x.p.length;
 $("kick").textContent="Topik "+T.k+" · Babak "+(si+1)+" / "+T.s.length;$("sTitle").textContent=x.t;
@@ -291,15 +294,24 @@ const before=T.s.slice(0,si).reduce((a,y)=>a+y.d,0),tot=tDur(T),el=before+Math.m
 $("barI").style.width=(el/tot*100).toFixed(2)+"%";$("tm").textContent=fmt(el)+" / "+fmt(tot);
 if(st>=x.d&&!((AUD||useVoice)&&speaking>0)){if(si<T.s.length-1){si++;st=0;renderScene();speak(T.s[si].v)}else finish()}}
 function loop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;watched+=dt;tick(dt);raf=requestAnimationFrame(loop)}
-function play(){if(playing)return;playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";st=0;renderScene();speak(TOPICS[cur].s[si].v);last=performance.now();raf=requestAnimationFrame(loop)}
-function pause(msg){if(!playing)return;playing=false;cancelAnimationFrame(raf);hush();$("stage").classList.add("paused");$("pp").textContent="Main";ov("Video dijeda",msg||"Tekan Sambung untuk meneruskan. Babak semasa akan dimainkan semula dari awal.","Sambung")}
-function finish(){playing=false;cancelAnimationFrame(raf);hush();S.v[cur]={selesai:new Date().toISOString(),saat:Math.round(watched)};save();rail("vPlay");
+function play(){if(playing)return;if(vm()){playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";V.playbackRate=1;V.play().catch(()=>{playing=false;pause()});last=performance.now();raf=requestAnimationFrame(vloop);return}playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";st=0;renderScene();speak(TOPICS[cur].s[si].v);last=performance.now();raf=requestAnimationFrame(loop)}
+function pause(msg){if(!playing)return;playing=false;cancelAnimationFrame(raf);hush();if(vm()){V.pause();$("stage").classList.add("paused");$("pp").textContent="Main";ov("Video dijeda",msg||"Tekan Sambung untuk meneruskan dari tempat anda berhenti.","Sambung");return}$("stage").classList.add("paused");$("pp").textContent="Main";ov("Video dijeda",msg||"Tekan Sambung untuk meneruskan. Babak semasa akan dimainkan semula dari awal.","Sambung")}
+function vbar(){const tot=V.duration||tDur(TOPICS[cur]),el=V.currentTime||0;$("barI").style.width=(el/tot*100).toFixed(2)+"%";$("tm").textContent=fmt(el)+" / "+fmt(tot)}
+function vloop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;if(!V.paused)watched+=dt;vbar();raf=requestAnimationFrame(vloop)}
+V.addEventListener("timeupdate",()=>{if(V.currentTime<=maxT+1.5)maxT=Math.max(maxT,V.currentTime)});
+V.addEventListener("seeking",()=>{if(V.currentTime>maxT+1)V.currentTime=maxT});
+V.addEventListener("ratechange",()=>{if(V.playbackRate!==1)V.playbackRate=1});
+V.addEventListener("ended",()=>{if(vm()&&maxT>=V.duration-2)finish();else if(vm()){V.currentTime=maxT;V.play()}});
+V.addEventListener("pause",()=>{if(playing&&!V.ended)pause()});
+V.addEventListener("contextmenu",e=>e.preventDefault());
+V.addEventListener("error",()=>{if(vm()&&cur>=0){VID[TOPICS[cur].k]=0;const i=cur;$("stage").classList.remove("vmode");playing=false;cancelAnimationFrame(raf);open(i)}});
+function finish(){playing=false;cancelAnimationFrame(raf);hush();if(vm())V.pause();S.v[cur]={selesai:new Date().toISOString(),saat:Math.round(watched)};save();rail("vPlay");
 const nx=cur+1<TOPICS.length;ov("Video "+(cur+1)+" selesai",nx?"Teruskan ke video seterusnya.":"Kelima-lima video selesai. Anda kini boleh menjawab kuiz.",nx?"Video seterusnya":"Ke kuiz");$("ovB").dataset.next="1"}
 $("ovB").addEventListener("click",()=>{if($("ovB").dataset.next){delete $("ovB").dataset.next;if(cur+1<TOPICS.length)open(cur+1);else quiz();return}play()});
 $("pp").addEventListener("click",()=>playing?pause():play());
-$("vo").addEventListener("click",()=>{if(AUD){aMuted=!aMuted;if(au)au.muted=aMuted;pickVoice();return}if(!voice)return;useVoice=!useVoice;pickVoice();if(!useVoice)hush();else if(playing){st=0;renderScene();speak(TOPICS[cur].s[si].v)}});
+$("vo").addEventListener("click",()=>{if(AUD||vm()){aMuted=!aMuted;if(au)au.muted=aMuted;V.muted=aMuted;pickVoice();return}if(!voice)return;useVoice=!useVoice;pickVoice();if(!useVoice)hush();else if(playing){st=0;renderScene();speak(TOPICS[cur].s[si].v)}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause("Video berhenti kerana anda meninggalkan tab ini. Tekan Sambung untuk meneruskan.")});
-$("back").addEventListener("click",()=>{playing=false;cancelAnimationFrame(raf);hush();home()});
+$("back").addEventListener("click",()=>{playing=false;cancelAnimationFrame(raf);hush();V.pause();home()});
 
 /* ---------- quiz ---------- */
 function quiz(){if(!allDone()){home();return}if(S.res){result();return}
@@ -318,6 +330,7 @@ if(s==="fail"){const b=document.createElement("button");b.className="btn";b.text
 function result(){const r=S.res;$("cName").textContent=S.nama;$("cKlinik").textContent=S.klinik;$("cScore").textContent=r.sc+" / 10";$("cDate").textContent=new Date(r.masa).toLocaleString("ms-MY");syncNote();
 $("review").innerHTML=QUIZ.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<div class="opt ${j===x.c?"right":j===r.ans[i]?"wrong":""}">${j===x.c?"✓":j===r.ans[i]?"✗":"·"} ${esc(o)}</div>`).join("")}</div>`).join("");show("vDone");if(r.sync==="fail"||r.sync==="pending")send()}
 
+fetch("video/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(m){VID=m;pickVoice();if(!$("vHome").classList.contains("hide"))home()}}).catch(()=>{});
 fetch("img/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(m)IMG=m}).catch(()=>{});
 fetch("audio/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;AUD=m;hush();useVoice=false;TOPICS.forEach(T=>T.s.forEach((x,i)=>{const d=+m[T.k+(i+1)];if(d)x.d=Math.max(6,Math.ceil(d+1.5))}));pickVoice();if(!$("vHome").classList.contains("hide"))home()}).catch(()=>{});
 if(!S.nama)show("vReg");else if(S.res)result();else home();
