@@ -278,7 +278,7 @@ function ov(t,p,b){$("ovT").textContent=t;$("ovP").textContent=p;$("ovB").textCo
 function renderScene(){const T=TOPICS[cur],x=T.s[si],n=x.p.length;
 $("kick").textContent="Topik "+T.k+" · Babak "+(si+1)+" / "+T.s.length;$("sTitle").textContent=x.t;
 $("pts").innerHTML=x.p.map((p,j)=>`<li class="${x.w?"warn":""}" data-at="${(0.8+j*Math.min(4,(x.d-2)/Math.max(1,n))).toFixed(1)}">${esc(p)}</li>`).join("");
-$("art").innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(x.t)}">${ART[x.a]()}</svg>`;$("cap").textContent=x.c[0];tick(0)}
+$("art").innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(x.t)}">${ART[x.a]()}</svg>`;$("cap").textContent=x.c[0];document.querySelectorAll("#art .tile").forEach((t,j,all)=>t.dataset.at=(0.6+j*(x.d-2)/all.length).toFixed(1));tick(0)}
 function tick(dt){const T=TOPICS[cur],x=T.s[si];st+=dt;
 if(!(useVoice&&voice)||AUD){const f=AUD&&au&&au.duration?au.currentTime/au.duration:st/Math.max(1,x.d-1.5),k=x.cw.findIndex(w=>f<w);const c=x.c[k<0?x.c.length-1:k];if($("cap").textContent!==c)$("cap").textContent=c}
 document.querySelectorAll("#scene [data-at]").forEach(el=>el.classList.toggle("on",st>=+el.dataset.at));
