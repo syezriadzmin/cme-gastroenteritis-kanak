@@ -11,6 +11,8 @@ hosts=[];auds=[];t0=0.0
 for i,x in enumerate(T["s"]):
     sid=x["id"].lower();d=x["d"];a=float(AUD[x["id"]])
     shutil.copy(f"/home/user/cme-gastroenteritis-kanak/audio/{x['id']}.mp3",f"{OUT}/assets/{x['id']}.mp3")
+    shutil.copy(os.path.expanduser(f"~/vidwork/ill/{x['id']}.jpg"),f"{OUT}/assets/{x['id']}.jpg")
+    steps=x["a"]=="steps"
     svg=x["svg"]
     svg=re.sub(r'style="animation-delay:([\d.]+)s"',r'data-dl="\1"',svg)
     n=len(x["p"])
@@ -25,24 +27,26 @@ for i,x in enumerate(T["s"]):
 #root .glow{{position:absolute;border-radius:50%;background:rgba(255,255,255,.05)}}
 #root .top{{position:absolute;left:140px;right:140px;top:64px;display:flex;justify-content:space-between;font-size:28px;font-weight:700;color:rgba(255,255,255,.85)}}
 #root .top b{{color:#fff;font-weight:900}}
-#root .txt{{position:absolute;left:140px;top:190px;width:860px}}
+#root .txt{{position:absolute;left:140px;top:190px;width:820px;text-shadow:0 2px 10px rgba(0,0,0,.35)}}
 #root .kick{{font-size:30px;font-weight:800;color:#ffc93c;letter-spacing:.02em}}
 #root h1{{font-size:70px;line-height:1.05;font-weight:900;margin:14px 0 34px;text-wrap:balance}}
 #root ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}}
 #root li{{font-size:36px;line-height:1.3;font-weight:600;padding-left:46px;position:relative}}
 #root li::before{{content:"";position:absolute;left:4px;top:.42em;width:20px;height:20px;border-radius:50%;background:#ffc93c}}
 #root li.warn::before{{background:#e8553f}}
-#root .art{{position:absolute;left:1040px;top:180px;width:760px;height:570px}}
+#root .bg{{position:absolute;inset:0;overflow:hidden}}#root .bg img{{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}}
+#root .shade{{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,42,42,.9) 0%,rgba(5,42,42,.78) 34%,rgba(5,42,42,.25) 52%,rgba(5,42,42,0) 62%),linear-gradient(180deg,rgba(5,42,42,.55) 0%,rgba(5,42,42,0) 14%,rgba(5,42,42,0) 78%,rgba(5,42,42,.45) 100%)}}
+#root .art{{position:absolute;left:120px;top:420px;width:760px;height:570px}}
 #root .art svg{{width:100%;height:100%;overflow:visible}}
 #root .tile rect{{transition:none}}
 #root .cap{{position:absolute;left:0;right:0;bottom:96px;text-align:center;padding:0 200px}}
 #root .cap span{{display:inline-block;background:rgba(0,30,30,.55);padding:14px 28px;border-radius:16px;font-size:38px;line-height:1.35;font-weight:700}}
 </style>
 <div id="root" data-composition-id="{sid}" data-width="1920" data-height="1080">
-<div class="glow" data-layout-ignore style="left:-200px;top:620px;width:620px;height:620px"></div><div class="glow" data-layout-ignore style="left:1500px;top:-180px;width:520px;height:520px"></div>
+<div class="bg" id="{sid}-bg" data-layout-ignore><img id="{sid}-img" src="assets/{x["id"]}.jpg" alt="{esc(x["t"])}"/></div><div class="shade" data-layout-ignore></div>
 <div class="top" id="{sid}-top"><span>CME · Gastroenteritis Akut Kanak-Kanak</span><span><b>Topik {K}</b> · Babak {i+1}/{len(T["s"])}</span></div>
 <div class="txt" id="{sid}-txt"><div class="kick" id="{sid}-kick">{esc(T["t"]) if i==0 else "Topik "+K}</div><h1 id="{sid}-h">{esc(x["t"])}</h1><ul>{lis}</ul></div>
-<div class="art" id="{sid}-art" data-layout-allow-overflow><svg viewBox="0 0 400 300" role="img" aria-label="{esc(x["t"])}">{svg}</svg></div>
+{f'<div class="art" id="{sid}-art" data-layout-allow-overflow><svg viewBox="0 0 400 300" role="img" aria-label="{esc(x["t"])}">{svg}</svg></div>' if steps else ""}
 {"".join(caps)}
 </div>
 <script>
@@ -51,7 +55,9 @@ const R=document.querySelector('[data-composition-id="{sid}"]'),D={d},q=s=>Array
 const tl=gsap.timeline({{paused:true}});
 tl.fromTo(R.querySelector("#{sid}-kick"),{{opacity:0,y:20}},{{opacity:1,y:0,duration:.5,ease:"power2.out"}},.15);
 tl.fromTo(R.querySelector("#{sid}-h"),{{opacity:0,y:30}},{{opacity:1,y:0,duration:.6,ease:"power3.out"}},.25);
-tl.fromTo(R.querySelector("#{sid}-art"),{{opacity:0,scale:.92}},{{opacity:1,scale:1,duration:.8,ease:"power2.out"}},.3);
+const A=R.querySelector("#{sid}-art");if(A)tl.fromTo(A,{{opacity:0,scale:.92}},{{opacity:1,scale:1,duration:.8,ease:"power2.out"}},.3);
+tl.fromTo(R.querySelector("#{sid}-bg"),{{opacity:0}},{{opacity:1,duration:.6,ease:"power1.out"}},0);
+tl.fromTo(R.querySelector("#{sid}-img"),{{scale:1.03,xPercent:0,yPercent:0}},{{scale:1.13,xPercent:{-2 if i%2 else 2},yPercent:{-1 if i%3 else 1},duration:D,ease:"none",transformOrigin:"{["62% 45%","55% 55%","65% 60%","58% 40%"][i%4]}"}},0);
 q("li[data-at]").forEach(el=>tl.fromTo(el,{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5,ease:"power2.out"}},+el.dataset.at));
 const tiles=q(".tile");tiles.forEach((el,j)=>{{const at=0.6+j*(D-2)/tiles.length;tl.fromTo(el,{{opacity:.25}},{{opacity:1,duration:.35}},at);const r=el.querySelector("rect"),t=el.querySelector("text");if(r)tl.to(r,{{fill:"#ffc93c",duration:.35}},at);if(t)tl.to(t,{{fill:"#3a2a00",duration:.35}},at)}});
 q("svg [data-at]").forEach(el=>{{if(!el.classList.contains("tile"))tl.fromTo(el,{{opacity:0}},{{opacity:1,duration:.4}},+el.dataset.at)}});
@@ -63,7 +69,7 @@ q(".hand").forEach(el=>tl.fromTo(el,{{rotation:0}},{{rotation:360,svgOrigin:"200
 q(".pulse").forEach(el=>tl.fromTo(el,{{scale:1}},{{scale:1.08,transformOrigin:"50% 50%",duration:.8,ease:"sine.inOut",yoyo:true,repeat:rep(.8)}},0));
 q(".cap").forEach(el=>{{const s=+el.dataset.start,e=s+ +el.dataset.duration,sp=el.querySelector("span");tl.fromTo(sp,{{opacity:0,y:8}},{{opacity:1,y:0,duration:.2}},s);tl.to(sp,{{opacity:0,duration:.12}},e-.12)}});
 tl.fromTo(R.querySelector("#{sid}-txt"),{{opacity:1}},{{opacity:0,duration:.3}},D-.3);
-tl.fromTo(R.querySelector("#{sid}-art"),{{x:0}},{{x:0,opacity:0,duration:.3}},D-.3);
+if(A)tl.fromTo(A,{{x:0}},{{x:0,opacity:0,duration:.3}},D-.3);
 window.__timelines["{sid}"]=tl;
 }})();
 </script>
