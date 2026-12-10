@@ -123,7 +123,11 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 .hero3d{position:relative;height:clamp(200px,30vw,290px);margin:calc(-1*clamp(18px,3vw,30px)) calc(-1*clamp(18px,3vw,30px)) 18px;border-radius:18px 18px 0 0;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#d7f1ec 0%,#9fd9d1 45%,#0f7a78 100%)}
 .hero3d small{position:absolute;right:12px;bottom:8px;font-size:12px;font-weight:800;color:#063a3a;background:rgba(255,255,255,.7);padding:3px 10px;border-radius:99px;pointer-events:none}
 .strip3d{position:relative;height:150px;border-radius:16px;overflow:hidden;margin:6px 0 4px;background:linear-gradient(180deg,#0f7a78,#9fd9d1)}
-.win3d{position:absolute;inset:0;pointer-events:none;opacity:.9}.card.rel{position:relative;overflow:hidden}.card.rel>*:not(.win3d){position:relative}
+.win3d{position:absolute;inset:0;pointer-events:none;opacity:.5}.card.rel{position:relative;overflow:hidden}.card.rel>*:not(.win3d){position:relative}
+#rMsg{overflow-wrap:anywhere}
+@media(max-width:600px){header{padding:10px 14px}header b{font-size:14px}.score{grid-template-columns:1fr;gap:6px}h1{font-size:26px}}
+@media(orientation:landscape) and (max-height:520px){header{padding:8px 16px}header b{font-size:13px}.rail{margin-top:6px}main{padding-top:12px}.hero3d{height:170px}.strip3d{height:110px}
+.stage{min-height:0;aspect-ratio:auto}.stage.vmode{width:min(100%,calc((100dvh - 64px - 48px)*16/9));margin:0 auto}.scene{padding:12px 18px}.cap{min-height:48px}}
 </style>
 </head>
 <body>
@@ -342,7 +346,7 @@ $("stage").classList.toggle("vmode",vm());
 if(vm()){V.src="video/Topik-"+TOPICS[i].k+".mp4";V.muted=aMuted;const go=()=>{try{V.currentTime=Math.min(startAt,(V.duration||1e9)-1)}catch(e){}vbar()};if(V.readyState>=1)go();else V.addEventListener("loadedmetadata",go,{once:true});vbar()}
 else{V.removeAttribute("src");let a=0;si=0;if(startAt>0){const T=TOPICS[i];while(si<T.s.length-1&&a+T.s[si].d<=startAt){a+=T.s[si].d;si++}}renderScene()}
 const res=!free&&startAt>3;
-ov("Video "+TOPICS[i].k+": "+TOPICS[i].t,(res?"Anda akan menyambung dari minit "+fmt(startAt)+". ":"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. ")+(free?"Mod tonton semula.":"Video tidak boleh dipercepat atau dilangkau, dan akan berhenti jika anda menukar tab."),res?"Sambung tonton":"Mula tonton");show("vPlay")}
+ov("Video "+TOPICS[i].k+": "+TOPICS[i].t,(res?"Anda akan menyambung dari minit "+fmt(startAt)+". ":"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. ")+(free?"Mod tonton semula.":"Video tidak boleh dipercepat atau dilangkau, dan akan berhenti jika anda menukar tab."),res?"Sambung tonton":"Mula tonton");show("vPlay");if(innerHeight<560)setTimeout(()=>$("stage").scrollIntoView({block:"start"}),50)}
 function ov(t,p,b){$("ovT").textContent=t;$("ovP").textContent=p;$("ovB").textContent=b;$("ov").classList.remove("hide")}
 function renderScene(){const T=TOPICS[cur],x=T.s[si],n=x.p.length;
 $("kick").textContent="Topik "+T.k+" · Babak "+(si+1)+" / "+T.s.length;$("sTitle").textContent=x.t;
