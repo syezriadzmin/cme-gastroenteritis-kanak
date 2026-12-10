@@ -73,6 +73,16 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 .ov .btn{background:var(--sun);color:#3a2a00}
 #vid{display:none}.stage.vmode{grid-template-rows:auto auto;aspect-ratio:auto;min-height:0}.stage.vmode .scene,.stage.vmode .cap{display:none}.stage.vmode #vid{display:block;width:100%;aspect-ratio:16/9;background:#073f40}
 .paused *{animation-play-state:paused!important}
+.stage.vmode{margin:0 auto;max-width:100%}.stage.vmode #vid{object-fit:contain}
+.ctrl #fs{margin-left:auto;font-size:20px;line-height:1}
+.stage.fs,.stage:fullscreen{position:fixed;inset:0;z-index:50;width:100vw!important;max-width:none!important;height:100vh;height:100dvh;border-radius:0;margin:0;background:#000;grid-template-rows:minmax(0,1fr) auto auto}
+.stage:-webkit-full-screen{width:100vw!important;max-width:none!important;height:100vh;border-radius:0;background:#000;grid-template-rows:minmax(0,1fr) auto auto}
+.stage.fs.vmode,.stage.vmode:fullscreen{grid-template-rows:minmax(0,1fr) auto}
+.stage.fs.vmode #vid,.stage.vmode:fullscreen #vid{width:100%;height:100%;aspect-ratio:auto;background:#000}
+.stage.vmode:-webkit-full-screen #vid{width:100%;height:100%;aspect-ratio:auto;background:#000}
+.stage.fs .ctrl,.stage:fullscreen .ctrl{padding-bottom:env(safe-area-inset-bottom);padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+body.nofs-scroll{overflow:hidden}
+
 @media(max-width:700px){.stage{aspect-ratio:auto;min-height:0}.scene{grid-template-columns:1fr;grid-template-rows:auto auto;align-items:start;padding:18px 16px}.art{order:-1}.art svg{max-height:170px}.cap{min-height:84px}.scene.img{padding-top:0}.pic{position:relative;inset:auto;order:-1;aspect-ratio:16/9;margin:0 -16px}.pic::after{background:linear-gradient(0deg,rgba(4,40,40,.7),rgba(4,40,40,0) 40%)}}
 /* art motion */
 @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
@@ -127,7 +137,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 #rMsg{overflow-wrap:anywhere}
 @media(max-width:600px){header{padding:10px 14px}header b{font-size:14px}.score{grid-template-columns:1fr;gap:6px}h1{font-size:26px}}
 @media(orientation:landscape) and (max-height:520px){header{padding:8px 16px}header b{font-size:13px}.rail{margin-top:6px}main{padding-top:12px}.hero3d{height:170px}.strip3d{height:110px}
-.stage{min-height:0;aspect-ratio:auto}.stage.vmode{width:min(100%,calc((100dvh - 64px - 48px)*16/9));margin:0 auto}.scene{padding:12px 18px}.cap{min-height:48px}}
+.stage{min-height:0;aspect-ratio:auto}.scene{padding:12px 18px}.cap{min-height:48px}}
 </style>
 </head>
 <body>
@@ -189,7 +199,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <div class="scene" id="scene"><div><div class="kick" id="kick"></div><h2 id="sTitle"></h2><ul id="pts"></ul></div><div class="art" id="art"></div></div>
 <div class="cap" id="cap"></div>
 <video id="vid" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" preload="metadata"></video>
-<div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" id="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button></div>
+<div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" id="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button><button id="fs" aria-label="Skrin penuh" title="Skrin penuh">⛶</button></div>
 <div class="ov" id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="btn" id="ovB">Mula tonton</button></div></div>
 </div>
 <div class="row"><button class="btn alt" id="back">Kembali ke senarai video</button><span class="note" id="playNote">Jika anda keluar, video akan disambung dari tempat anda berhenti.</span></div>
@@ -386,7 +396,23 @@ $("pp").addEventListener("click",()=>playing?pause():play());
 $("vo").addEventListener("click",()=>{if(AUD||vm()){aMuted=!aMuted;if(au)au.muted=aMuted;V.muted=aMuted;pickVoice();return}if(!voice)return;useVoice=!useVoice;pickVoice();if(!useVoice)hush();else if(playing){st=0;renderScene();speak(TOPICS[cur].s[si].v)}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){pause("Video berhenti kerana anda meninggalkan tab ini. Tekan Sambung untuk meneruskan.");if(cur>=0&&!free&&S.p)sync(TOPICS[cur].k,true)}});
 window.addEventListener("pagehide",()=>{if(cur>=0&&!free&&S.p&&!$("vPlay").classList.contains("hide"))sync(TOPICS[cur].k,true)});
-$("back").addEventListener("click",()=>{if(playing)pause();playing=false;cancelAnimationFrame(raf);hush();V.pause();home()});
+$("back").addEventListener("click",()=>{if(fsOn()){ST.classList.remove("fs");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});fsUI()}if(playing)pause();playing=false;cancelAnimationFrame(raf);hush();V.pause();home()});
+
+/* muat skrin + skrin penuh */
+const ST=$("stage");
+function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement||ST.classList.contains("fs"))}
+function fit(){if(fsOn()||!ST.classList.contains("vmode")){ST.style.width="";return}const h=document.querySelector("header").offsetHeight;const avail=innerHeight<560?innerHeight-56:innerHeight-h-48-28;ST.style.width=Math.max(260,Math.min(ST.parentElement.clientWidth,avail*16/9))+"px"}
+function fsUI(){const on=fsOn();$("fs").textContent=on?"✕":"⛶";$("fs").setAttribute("aria-label",on?"Keluar skrin penuh":"Skrin penuh");$("fs").title=on?"Keluar skrin penuh":"Skrin penuh";document.body.classList.toggle("nofs-scroll",ST.classList.contains("fs"));fit()}
+async function fsToggle(){if(fsOn()){if(ST.classList.contains("fs"))ST.classList.remove("fs");else if(document.exitFullscreen)await document.exitFullscreen().catch(()=>{});else if(document.webkitExitFullscreen)document.webkitExitFullscreen();fsUI();return}
+const rq=ST.requestFullscreen||ST.webkitRequestFullscreen;let ok=false;if(rq){try{await rq.call(ST,{navigationUI:"hide"});ok=true}catch(e){}}
+if(!ok)ST.classList.add("fs");
+try{if(ok&&screen.orientation&&screen.orientation.lock&&matchMedia("(pointer:coarse)").matches)await screen.orientation.lock("landscape")}catch(e){}
+fsUI()}
+$("fs").addEventListener("click",fsToggle);
+document.addEventListener("fullscreenchange",fsUI);document.addEventListener("webkitfullscreenchange",fsUI);
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ST.classList.contains("fs")){ST.classList.remove("fs");fsUI()}});
+new MutationObserver(fit).observe(ST,{attributes:true,attributeFilter:["class"]});
 
 /* ---------- quiz ---------- */
 let Q=null;
