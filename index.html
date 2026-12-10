@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CME Gastroenteritis Akut Kanak-Kanak</title>
-<meta name="claude:search" content="Kursus CME dalam talian untuk jururawat Klinik Kesihatan Ibu dan Anak tentang pendidikan kesihatan pencegahan gastroenteritis akut kanak-kanak. Peserta mendaftar nama dan klinik, menonton lima video animasi yang tidak boleh dipercepat atau dilangkau, kemudian menjawab kuiz 10 soalan. Rupa seperti pemain video bertema hijau kebiruan dengan ilustrasi tangan, sabun, botol susu dan jam.">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<title>CME Dalam Talian PKDBP: Gastroenteritis Akut Kanak-Kanak</title>
+<meta name="claude:search" content="Portal CME dalam talian Pejabat Kesihatan Daerah Batang Padang untuk jururawat KIA: pendidikan kesihatan berkaitan gastroenteritis akut dalam kalangan kanak-kanak. Halaman depan menerangkan kandungan, anggaran masa 30 minit dan syarat sijil (8/10). Peserta mendaftar dengan nama seperti kad pengenalan dan nombor telefon, menonton lima video mengikut pilihan dan boleh menyambung dari tempat berhenti, menjawab kuiz 10 soalan dengan dua cubaan, dan memuat turun sijil PDF jika lulus.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
+/* VOICE: warm, clear, clinic-poster friendly; calm for a working nurse
+   IDEA: a clinic health-education flipchart turned into a video player
+   COLOUR and TYPE: deep clinic teal, soap yellow accent, coral for danger; Nunito throughout, Cinzel on the certificate
+   LAYOUT: one column; stage 16:9 with locked progress bar; steps rail on top */
 /* VOICE: warm, clear, clinic-poster friendly; calm for a working nurse
    IDEA: a clinic health-education flipchart turned into a video player
    PICTURE: each scene is a large illustrated card: hands, soap bubbles, bottles, clocks, warning signs
@@ -92,33 +96,82 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 .cert .big{font-size:clamp(40px,8vw,64px);font-weight:900;color:var(--teal2);line-height:1}
 .note{font-size:14px;color:var(--mut);margin-top:12px}
 .hide{display:none!important}
+input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:13.5px;color:var(--mut);margin:5px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.facts div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-size:13px;color:var(--teal2);text-transform:uppercase;letter-spacing:.04em}
+.facts span{font-size:22px;font-weight:900;line-height:1.2}
+.facts p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.terms{margin:8px 0 0;padding-left:22px}.terms li{margin:6px 0}
+.agree{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--sun) 18%,var(--card));border:1.5px solid var(--sun);border-radius:14px;padding:14px 16px;margin-top:20px;font-weight:700;cursor:pointer}
+.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal2)}
+.tabs{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:42px;cursor:pointer}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.link{background:none;border:0;color:var(--teal2);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:44px}
+.les.part .n{background:var(--sun);color:#3a2a00}
+.prog{height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden;max-width:260px}.prog i{display:block;height:100%;background:var(--sun)}
+.bar.free{cursor:pointer;height:10px}
+.score{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.score .big{font-size:clamp(44px,8vw,68px);font-weight:900;line-height:1;color:var(--teal2)}
+.score.fail .big{color:var(--cor)}
+.certwrap{margin-top:18px;display:grid;gap:14px;justify-items:center}
+.certwrap img{width:min(100%,520px);border-radius:10px;box-shadow:0 10px 28px rgba(0,40,40,.25);background:#fff}
+.attempts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.attempts span{background:var(--bg);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
-<header><b>CME Dalam Talian: Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak</b><small>Untuk jururawat Klinik Kesihatan (Kesihatan Ibu dan Anak) · Rujukan: Sektor Kawalan Penyakit Bawaan Makanan dan Air, KKM</small><div class="rail" id="rail"></div></header>
+<header><b>CME Dalam Talian PKDBP: Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak</b><div class="rail" id="rail"></div></header>
 <main>
-<section id="vReg" class="card">
-<h1>Selamat datang</h1>
-<p class="lead">CME ini mengandungi lima video animasi pendek berdasarkan panduan pendidikan kesihatan KKM, diikuti kuiz 10 soalan. Sila daftar dahulu.</p>
-<form id="fReg" autocomplete="on">
-<label for="nama">Nama penuh</label><input type="text" id="nama" name="name" required maxlength="120" placeholder="Seperti dalam kad pengenalan">
-<p class="note" style="margin:6px 0 0">Sila tulis nama dan klinik yang sama jika anda membuka semula CME ini. Setiap peserta direkod sekali sahaja.</p>
+<section id="vIntro" class="card">
+<h1>Selamat datang ke CME dalam talian</h1>
+<p class="lead">CME ini membincangkan pendidikan kesihatan yang boleh diberikan oleh jururawat Kesihatan Ibu dan Anak kepada ibu bapa dan penjaga bagi mencegah gastroenteritis akut dan disenteri dalam kalangan bayi dan kanak-kanak bawah lima tahun, serta tanda bahaya yang memerlukan rawatan segera.</p>
+<div class="facts">
+<div><b>Anggaran masa</b><span>±30 minit</span><p>Video kira-kira 18 minit, kuiz kira-kira 10 minit.</p></div>
+<div><b>Komponen 1</b><span>5 video</span><p>A Basuh tangan · B Susu ibu dan susu perahan · C Susu formula · D Makanan bayi · E Gastroenteritis akut dan disenteri.</p></div>
+<div><b>Komponen 2</b><span>Kuiz 10 soalan</span><p>Dibuka selepas kelima-lima video ditonton hingga tamat.</p></div>
+<div><b>Sijil</b><span>Lulus 8/10</span><p>Hanya peserta yang menjawab sekurang-kurangnya 8 daripada 10 soalan dengan betul akan menerima sijil.</p></div>
+</div>
+<h2>Syarat penyertaan</h2>
+<ol class="terms">
+<li>Setiap peserta hanya boleh mendaftar dan menyertai CME ini <b>sekali sahaja</b>. Rekod anda dikenal pasti melalui nombor telefon.</li>
+<li>Gunakan nama penuh <b>seperti dalam kad pengenalan</b>. Nama ini akan dicetak pada sijil.</li>
+<li>Video boleh ditonton mengikut turutan pilihan anda, tetapi tidak boleh dipercepat atau dilangkau. Video berhenti sendiri jika anda menukar tab.</li>
+<li>Jika anda keluar sebelum selesai, masukkan nama dan nombor telefon yang sama untuk menyambung dari tempat anda berhenti.</li>
+<li>Selepas semua video selesai, anda boleh menonton semula mana-mana video sebelum menjawab kuiz.</li>
+<li>Kuiz boleh dijawab <b>maksimum dua kali</b>. Jika markah kurang daripada 8/10 pada cubaan pertama, cubaan kedua menggunakan set soalan yang baharu.</li>
+<li>Sijil boleh dimuat turun sebaik sahaja anda lulus.</li>
+</ol>
+<label class="agree"><input type="checkbox" id="setuju"> Saya telah membaca dan bersetuju dengan syarat penyertaan CME ini.</label>
+<div class="row"><button class="btn" id="goReg" disabled>Teruskan</button></div>
+</section>
+
+<section id="vReg" class="card hide">
+<h1>Pendaftaran peserta</h1>
+<div class="tabs" role="tablist"><button type="button" id="tBaru" class="on">Peserta baharu</button><button type="button" id="tSambung">Sambung semula</button></div>
+<p class="lead" id="regLead">Isi maklumat di bawah. Pastikan nama dieja dengan betul kerana nama ini akan dicetak pada sijil.</p>
+<form id="fReg" autocomplete="on" novalidate>
+<label for="nama">Nama penuh seperti dalam kad pengenalan</label><input type="text" id="nama" name="name" required maxlength="120" placeholder="Contoh: SITI AMINAH BINTI ABDULLAH">
+<p class="hint">Nama ini akan digunakan pada sijil. Tulis seperti dalam kad pengenalan.</p>
+<label for="telefon">Nombor telefon bimbit (wajib)</label><input type="tel" id="telefon" name="tel" required maxlength="16" inputmode="tel" placeholder="Contoh: 0123456789">
+<p class="hint">Digunakan untuk mengenal pasti rekod anda dan menyambung semula CME ini.</p>
+<div id="newOnly">
+<label for="jawatan">Jawatan dan gred</label><input type="text" id="jawatan" name="organization-title" maxlength="80" list="jwList" placeholder="Contoh: Jururawat U29">
+<datalist id="jwList"><option>Jururawat U29</option><option>Jururawat U32</option><option>Jururawat U36</option><option>Jururawat Masyarakat U19</option><option>Jururawat Masyarakat U22</option><option>Ketua Jururawat U40</option><option>Penyelia Jururawat U36</option></datalist>
 <label for="klinik">Klinik Kesihatan</label><select id="klinik" name="organization" required><option value="" disabled selected>Pilih klinik anda</option><option>Klinik Kesihatan Tapah</option><option>Klinik Kesihatan Bidor</option><option>Klinik Kesihatan Batu 17</option><option>Klinik Kesihatan Tapah Road</option><option>Klinik Kesihatan Temoh</option><option>Klinik Kesihatan Felda Besout</option><option>Klinik Kesihatan Sungkai</option><option>Klinik Kesihatan Trolak Selatan</option></select>
-<div class="err" id="regErr"></div>
-<div class="row"><button class="btn" type="submit">Daftar dan mula</button></div>
+</div>
+<div class="err" id="regErr" role="alert"></div>
+<div class="row"><button class="btn" type="submit" id="regBtn">Daftar dan mula</button><button type="button" class="btn alt" id="regBack">Kembali</button></div>
 </form>
-<ul class="rules">
-<li><b>Tonton semua 5 video</b>Video dibuka mengikut turutan. Kuiz hanya dibuka selepas kelima-lima video selesai.</li>
-<li><b>Tidak boleh dilangkau</b>Video tidak boleh dipercepat atau dilangkau. Video berhenti sendiri jika anda menukar tab.</li>
-<li><b>Kuiz 10 soalan</b>Jawab semua soalan, kemudian hantar. Markah anda direkod bersama nama dan klinik.</li>
-</ul>
 </section>
 
 <section id="vHome" class="hide">
-<h1 id="hi">Video CME</h1>
-<p class="lead">Tonton video mengikut turutan. Kemajuan anda disimpan dalam pelayar ini.</p>
+<div class="who"><h1 id="hi">Video CME</h1><button class="link" id="out">Bukan anda? Keluar</button></div>
+<p class="lead" id="homeLead">Pilih mana-mana video untuk ditonton. Kemajuan anda disimpan secara automatik.</p>
 <div class="lessons" id="lessons"></div>
-<div class="row"><button class="btn" id="goQuiz" disabled>Jawab kuiz 10 soalan</button><span class="note" id="quizNote">Kuiz dibuka selepas semua video selesai.</span></div>
+<div class="row"><button class="btn" id="goQuiz" disabled>Jawab kuiz</button><span class="note" id="quizNote">Kuiz dibuka selepas semua video selesai.</span></div>
 </section>
 
 <section id="vPlay" class="hide">
@@ -126,51 +179,31 @@ input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px
 <div class="scene" id="scene"><div><div class="kick" id="kick"></div><h2 id="sTitle"></h2><ul id="pts"></ul></div><div class="art" id="art"></div></div>
 <div class="cap" id="cap"></div>
 <video id="vid" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" preload="metadata"></video>
-<div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button></div>
+<div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" id="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button></div>
 <div class="ov" id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="btn" id="ovB">Mula tonton</button></div></div>
 </div>
-<div class="row"><button class="btn alt" id="back">Kembali ke senarai video</button><span class="note">Jika anda keluar sebelum tamat, video perlu ditonton semula dari awal.</span></div>
+<div class="row"><button class="btn alt" id="back">Kembali ke senarai video</button><span class="note" id="playNote">Jika anda keluar, video akan disambung dari tempat anda berhenti.</span></div>
 </section>
 
 <section id="vQuiz" class="hide card">
-<h1>Kuiz 10 soalan</h1>
-<p class="lead">Pilih satu jawapan bagi setiap soalan. Pastikan semua soalan dijawab sebelum hantar.</p>
-<form id="fQuiz"><div id="qs"></div><div class="err" id="qErr"></div><div class="row"><button class="btn" type="submit" id="qSend">Hantar jawapan</button></div></form>
+<h1 id="qTitle">Kuiz 10 soalan</h1>
+<p class="lead">Pilih satu jawapan bagi setiap soalan. Lulus memerlukan sekurang-kurangnya 8 jawapan betul. Pastikan semua soalan dijawab sebelum hantar.</p>
+<form id="fQuiz"><div id="qs"></div><div class="err" id="qErr" role="alert"></div><div class="row"><button class="btn" type="submit" id="qSend">Hantar jawapan</button><button type="button" class="btn alt" id="qBack">Kembali ke video</button></div></form>
 </section>
 
 <section id="vDone" class="hide">
-<div class="cert"><div class="note">Pengesahan penyertaan CME</div><h1 id="cName" style="margin:8px 0 2px"></h1><div id="cKlinik" style="font-weight:800"></div>
-<p class="lead" style="margin:14px auto">telah menonton kelima-lima video dan menjawab kuiz<br><b>Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak</b></p>
-<div class="big" id="cScore"></div><div class="note">markah kuiz</div><div class="note" id="cDate"></div><div class="note" id="cSync"></div></div>
-<h2 style="margin-top:28px">Semakan jawapan</h2><div id="review" class="card"></div>
+<div class="card">
+<div class="score" id="scoreBox"><div class="big" id="cScore"></div><div><h2 id="rTitle"></h2><p class="lead" id="rMsg" style="margin:0"></p><div class="attempts" id="attempts"></div></div></div>
+<div class="row" id="rActs"></div>
+<div class="certwrap hide" id="certWrap"><img id="certImg" alt="Pratonton sijil penyertaan"><div class="row" style="margin:0"><button class="btn" id="dlPdf">Muat turun sijil (PDF)</button><button class="btn alt" id="dlPng">Muat turun gambar (PNG)</button></div><p class="note" id="certNote"></p></div>
+</div>
+<h2 style="margin-top:28px" id="revH">Semakan jawapan</h2><div id="review" class="card"></div>
 </section>
 </main>
 
 <script>
 {
 const TOPICS=[{"k":"A","t":"Amalan membasuh tangan","s":[{"t":"Tujuan pendidikan kesihatan","a":"title","p":["Pencegahan gastroenteritis akut dan disenteri bawah 5 tahun","Untuk ibu bapa dan penjaga bayi serta kanak-kanak","Langkah pencegahan dan tanda perlu rawatan segera","Mulakan sebelum anak jatuh sakit"],"v":"Assalamualaikum dan salam sejahtera. Selamat mengikuti rakaman CME mengenai gastroenteritis akut dan disenteri dalam kalangan bayi dan kanak-kanak bawah lima tahun. Tumpuan sesi ini ialah cara anggota kesihatan menerangkan langkah pencegahan kepada ibu bapa dan penjaga, serta tanda yang menunjukkan seorang kanak-kanak perlu mendapatkan rawatan segera. Nasihat ini bermula sebelum anak jatuh sakit. Apabila ibu bapa datang untuk pemeriksaan antenatal atau membawa bayi untuk imunisasi, kita berpeluang membincangkan amalan yang mereka boleh lakukan dalam rutin seharian. Pilih contoh yang berkaitan dengan umur anak dan keadaan di rumah."},{"t":"Pendidikan mengikut peringkat lawatan","a":"title","p":["Antenatal: amalan membasuh tangan","Postnatal: susu ibu perahan dan susu formula","Imunisasi: makanan pelengkap dan gejala GEA","Kongsi infografik sebagai rujukan"],"v":"Semasa lawatan antenatal, kita boleh memperkenalkan amalan membasuh tangan kepada ibu dan ahli keluarga. Selepas kelahiran, beri perhatian kepada pengendalian susu ibu perahan. Jika bayi menggunakan susu formula, lawatan postnatal di rumah memberi peluang untuk mengetahui cara susu dibancuh dan bagaimana peralatannya dibersihkan. Temu janji imunisasi juga sesuai untuk mengulang nasihat tentang susu, membincangkan penyediaan makanan pelengkap dan menerangkan gejala gastroenteritis akut. Mesej yang diberikan boleh disesuaikan dengan keperluan keluarga pada masa itu. Infografik boleh dikongsi sebagai rujukan selepas lawatan."},{"t":"Amalan seisi keluarga","a":"title","p":["Mula semasa lawatan antenatal","Libatkan semua yang menjaga bayi","Setiap orang tahu bila tangan perlu dibasuh"],"v":"Mulakan pendidikan tentang kebersihan tangan semasa lawatan antenatal. Selain ibu, libatkan orang yang akan membantu menjaga bayi selepas kelahiran. Ada ahli keluarga yang menyediakan susu, dan ada yang membantu menukar lampin. Apabila mereka bergilir-gilir menjaga bayi, setiap orang perlu tahu bila tangan harus dibasuh. Terangkan amalan ini kepada sesiapa yang akan mengendalikan makanan, susu atau peralatan bayi."},{"t":"Bagaimana kuman berpindah","a":"germs","p":["Tangan nampak bersih masih boleh bawa kuman","Lampin → tangan → botol atau sudu → mulut bayi","Guna contoh rutin harian penjaga"],"v":"Tangan yang kelihatan bersih masih boleh membawa kuman. Sebagai contoh, selepas menukar lampin, tangan boleh memindahkan kuman ke penutup botol atau sudu. Apabila peralatan itu digunakan untuk memberi susu atau makanan, kuman boleh sampai ke mulut bayi. Contoh seperti ini membantu penjaga mengenal pasti risiko dalam urusan harian yang biasa mereka lakukan."},{"t":"Air bersih dan sabun","a":"soap","p":["Sabun tanggalkan kotoran dan kuman","Kuman disingkirkan semasa dibilas","Sebut kedua-duanya: air bersih DAN sabun"],"v":"Gunakan air bersih dan sabun semasa membasuh tangan. Sabun membantu menanggalkan kotoran dan kuman, yang kemudiannya disingkirkan ketika tangan dibilas. Dalam kaunseling, sebutkan kedua-duanya secara jelas. Apabila kita hanya menyebut “basuh tangan”, ada penjaga yang mungkin menganggap membilas tangan dengan air sudah memadai."},{"t":"Waktu penting membasuh tangan","a":"clock","p":["Sebelum sediakan susu atau makanan, sebelum menyuap","Selepas tandas, tukar lampin, bersihkan najis atau muntah","Sebelum makan, selepas batuk atau bersin","Tangan kotor; sebelum dan selepas jaga orang sakit"],"v":"Bagi penjaga bayi, waktu yang perlu ditekankan ialah sebelum menyediakan susu atau makanan, sebelum menyuap anak, dan selepas menggunakan tandas atau menukar lampin. Basuh tangan juga selepas membersihkan najis atau muntah. Amalan ini turut diperlukan sebelum makan, selepas batuk atau bersin, apabila tangan kelihatan kotor, serta sebelum dan selepas menjaga orang sakit."},{"t":"7 langkah membasuh tangan","a":"steps","p":[],"v":"Mulakan dengan membasahkan tangan. Letakkan sabun dan ratakan. Gosok tapak tangan, kemudian setiap jari dan celah jari. Seterusnya, gosok belakang tangan dan hujung jari serta kuku pada tapak tangan. Bilas dengan air bersih dan keringkan tangan dengan kain yang bersih. Beri perhatian pada celah jari dan kuku kerana bahagian ini mudah terlepas apabila membasuh tangan dengan tergesa-gesa."},{"t":"Nasihat ringkas semasa lawatan","a":"check","p":["Kaitkan dengan satu rutin di rumah","Contoh: tukar lampin → buang lampin → basuh tangan → sentuh botol","Pesanan berkait rutin lebih mudah diamalkan"],"v":"Jika masa kaunseling terhad, kaitkan amalan itu dengan satu rutin di rumah. Contohnya, selepas menukar lampin, buang lampin dengan betul dan basuh tangan sebelum menyentuh semula botol susu. Pesanan yang dikaitkan dengan rutin tertentu lebih mudah digunakan oleh penjaga ketika menguruskan bayi sepanjang hari."}]},{"k":"B","t":"Pengendalian dan pemberian susu ibu serta susu ibu perahan","s":[{"t":"Penyusuan susu ibu","a":"title","p":["Susu ibu makanan terbaik, melindungi daripada jangkitan","Jaga kebersihan semasa memerah, menyimpan, memberi","Nasihat sama kepada penjaga lain"],"v":"Susu ibu ialah makanan terbaik untuk bayi dan membantu melindunginya daripada jangkitan. Semasa lawatan antenatal atau postnatal, maklumkan kepada ibu bahawa kebersihan perlu dijaga sepanjang proses memerah, menyimpan dan memberi susu perahan. Jika orang lain akan memberi susu kepada bayi, sampaikan nasihat yang sama kepada penjaga tersebut."},{"t":"Bekas dan peralatan bersih","a":"milk","p":["Susu perahan boleh tercemar melalui tangan, bekas, peralatan","Guna bekas, botol, cawan atau sudu yang bersih","Simpan di tempat bersih, kering, bertutup","Asingkan peralatan bersih dan yang sudah digunakan"],"v":"Susu ibu perahan boleh tercemar melalui tangan, bekas atau peralatan penyusuan. Gunakan bekas, botol, cawan atau sudu yang bersih. Selepas dibersihkan, simpan peralatan di tempat yang bersih, kering dan bertutup supaya terlindung daripada habuk dan serangga. Jika bekas susu dan peralatan bersih diletakkan di ruang yang sama dengan peralatan yang sudah digunakan, asingkan kedua-duanya."},{"t":"Kebersihan ketika memerah susu","a":"soap","p":["Basuh tangan sebelum memerah, membuka bekas, memberi susu","Basuh tangan selepas tandas, tukar lampin, bersihkan najis","Terangkan urutan ini kepada ahli keluarga"],"v":"Basuh tangan dengan air bersih dan sabun sebelum memerah susu. Amalan yang sama perlu dilakukan sebelum membuka bekas susu perahan atau memberi susu kepada bayi. Selepas menggunakan tandas, menukar lampin atau membersihkan najis bayi, basuh tangan sebelum kembali mengendalikan peralatan penyusuan. Terangkan urutan ini kepada ahli keluarga yang membantu menjaga bayi selepas ibu selesai memerah susu."},{"t":"Had 4 jam pada suhu bilik","a":"clock4","p":["Maksimum 4 jam pada suhu bilik (25–37°C)","Simpan lebih awal jika bilik panas","Tidak pasti tempoh? Buang susu tersebut"],"v":"Had maksimum bagi susu ibu perahan yang dibiarkan pada suhu bilik ialah empat jam. Galakkan penjaga menyimpannya lebih awal, terutama apabila keadaan bilik panas. Jika tempohnya di luar peti sejuk sudah tidak diketahui, buang susu tersebut. Semasa memberi nasihat penyimpanan, nyatakan bahawa masa susu berada di luar peti sejuk perlu diambil kira sejak ia diletakkan pada suhu bilik."},{"t":"Pembersihan botol dan puting","a":"bottle","p":["Basuh dengan air bersih dan sabun selepas setiap penyusuan","Sterilkan, terutama bayi kecil, pramatang atau kurang sihat","Simpan kering dan terlindung"],"v":"Jika keluarga menggunakan botol susu, basuh botol dan puting dengan air bersih serta sabun selepas setiap penyusuan. Bersihkan bahagian yang bersentuhan dengan susu dengan teliti. Sterilkan botol dan puting, terutama bagi bayi kecil, bayi pramatang atau bayi yang kurang sihat. Selepas dibersihkan, simpan peralatan di tempat yang kering dan terlindung sehingga diperlukan."},{"t":"Pengendalian baki susu","a":"mix","p":["Susu baru dalam bekas tersendiri","Jangan campur susu lama dengan susu baru","Baki yang sudah diminum tidak disimpan semula","Sediakan hidangan kecil dahulu"],"v":"Simpan susu yang baru diperah dalam bekas tersendiri. Elakkan mencampurkannya dengan susu lama. Jika bayi sudah minum daripada bekas itu dan masih ada baki, baki tersebut tidak digalakkan disimpan semula untuk penyusuan seterusnya. Jika bayi lazimnya minum sedikit, penjaga boleh menyediakan satu hidangan kecil dahulu."},{"t":"Mesej kepada penjaga","a":"check","p":["Basuh tangan sebelum kendalikan susu","Bekas dan peralatan bersih, disimpan dengan baik","Tahu berapa lama susu di suhu bilik","Mesej sampai kepada semua yang memberi susu"],"v":"Semasa kaunseling, terangkan apa yang perlu dibuat dari saat susu diperah hingga saat bayi disusukan. Tangan dibasuh sebelum susu dikendalikan. Bekas dan peralatan yang bersih disimpan dengan baik. Jika susu perlu berada pada suhu bilik, penjaga perlu tahu berapa lama ia sudah dibiarkan. Mesej ini juga perlu difahami oleh orang yang akan memberi susu kepada bayi apabila ibu tiada di rumah."}]},{"k":"C","t":"Pengendalian dan pemberian susu formula yang selamat","s":[{"t":"Keluarga yang menggunakan formula","a":"title","p":["Lawatan postnatal atau temu janji imunisasi","Kenal pasti siapa yang membancuh susu","Tanya peralatan yang digunakan"],"v":"Jika bayi menggunakan susu formula, manfaatkan lawatan postnatal atau temu janji imunisasi untuk membincangkan cara penyediaannya. Mulakan dengan mengetahui siapa yang biasa membancuh susu dan peralatan apa yang digunakan. Maklumat ini membantu kita memberikan nasihat yang sesuai kepada orang yang benar-benar menyediakan susu untuk bayi, termasuk apabila bayi dijaga oleh ahli keluarga lain."},{"t":"Risiko pencemaran semasa penyediaan","a":"shield","p":["Sistem pertahanan bayi masih berkembang","Pencemaran melalui air, tangan, permukaan, peralatan","Bersihkan sisa susu pada botol, puting, penutup"],"v":"Bayi dan kanak-kanak kecil lebih mudah mendapat jangkitan kerana sistem pertahanan badan mereka masih berkembang. Dalam penyediaan susu formula, pencemaran boleh berlaku melalui air, tangan, permukaan atau peralatan. Botol, puting dan penutup yang masih mempunyai sisa susu perlu dibersihkan dengan teliti sebelum digunakan semula."},{"t":"Tangan dan ruang penyediaan","a":"soap","p":["Basuh tangan dengan air bersih dan sabun","Bersihkan permukaan tempat bancuhan","Guna peralatan bersih dan dinyahkuman","Simpan peralatan bertutup"],"v":"Sebelum membancuh susu formula atau memberikannya kepada bayi, basuh tangan dengan air bersih dan sabun. Bersihkan permukaan tempat bancuhan. Gunakan botol, puting, cawan atau sudu yang telah dibersihkan dan dinyahkuman. Simpan peralatan di tempat yang bersih dan bertutup sehingga diperlukan supaya permukaan yang bersentuhan dengan susu kekal bersih."},{"t":"Air sekurang-kurangnya 70°C","a":"kettle","p":["Air bersih dan selamat yang telah dididihkan","Sekurang-kurangnya 70°C semasa serbuk dibancuh","Sejukkan ke suhu sesuai sebelum diberi"],"v":"Untuk membancuh susu formula serbuk, gunakan air bersih dan selamat yang telah dididihkan. Suhu air ketika serbuk dibancuh hendaklah sekurang-kurangnya 70 darjah Celsius. Suhu ini merujuk kepada waktu bancuhan. Selepas dibancuh, sejukkan susu ke suhu yang sesuai sebelum memberikannya kepada bayi."},{"t":"Botol, puting dan penutup","a":"bottle","p":["Cuci semua bahagian selepas digunakan","Tanggalkan bahagian supaya sisa susu dibersihkan","Nyahkuman atau sterilkan sebelum digunakan semula","Cawan dan sudu juga dinyahkuman"],"v":"Bersihkan semua bahagian botol, termasuk puting dan penutup, selepas digunakan. Bahagian yang boleh ditanggalkan perlu dibuka supaya sisa susu dapat dibersihkan. Selepas dicuci, nyahkuman atau sterilkan peralatan mengikut kaedah yang sesuai sebelum digunakan semula. Jika susu diberikan menggunakan cawan atau sudu, peralatan itu juga perlu dibersihkan dan dinyahkuman."},{"t":"Had 2 jam untuk formula","a":"clock2","p":["Jangan biarkan melebihi 2 jam pada suhu bilik","Kira dari waktu susu dibancuh","Tidak pasti tempoh? Buang","Baki selepas diminum perlu dibuang"],"v":"Susu formula yang telah dibancuh tidak boleh dibiarkan pada suhu bilik melebihi dua jam. Kira tempoh itu dari waktu susu dibancuh. Jika penjaga tidak pasti berapa lama bancuhan telah dibiarkan, buang susu tersebut. Susu formula yang sudah diminum tetapi masih berbaki juga perlu dibuang selepas penyusuan."},{"t":"Susu ke taska atau pengasuh","a":"label","p":["Label: nama bayi","Jenis susu","Tarikh dan masa penyediaan","Mudah dibaca semasa diserahkan"],"v":"Jika susu formula dihantar ke taska atau rumah pengasuh, labelkan botol atau bekas dengan nama bayi, jenis susu, tarikh dan masa penyediaan. Maklumat ini membantu pengasuh mengenal pasti susu untuk bayi yang betul dan mengetahui bila bancuhan dibuat. Pastikan maklumat tersebut mudah dibaca ketika susu diserahkan."},{"t":"Mesej untuk penyedia susu","a":"check","p":["Peralatan yang boleh digunakan","Bancuh dengan air yang selamat","Bila susu perlu dibuang","Baki dalam botol dibuang walaupun nampak elok"],"v":"Penjaga perlu tahu peralatan apa yang boleh digunakan, cara menyediakan bancuhan dengan air yang selamat, dan bila susu perlu dibuang. Semasa memberi pendidikan, gunakan istilah yang disebut pada label atau peralatan keluarga. Contohnya, jelaskan bahawa baki dalam botol selepas bayi selesai minum perlu dibuang walaupun susu masih kelihatan elok."}]},{"k":"D","t":"Penyediaan dan penyimpanan makanan bayi yang selamat","s":[{"t":"Makanan pelengkap pada 6 bulan","a":"title","p":["Mula pada umur 6 bulan","Teruskan penyusuan susu ibu","Kenal pasti siapa menyediakan dan menyuap"],"v":"Apabila bayi mencapai umur enam bulan, mulakan pemberian makanan pelengkap sambil meneruskan penyusuan susu ibu. Temu janji imunisasi ialah masa yang sesuai untuk membincangkan perkara ini. Ketahui siapa yang akan menyediakan dan menyuap makanan. Nasihat tentang kebersihan perlu sampai kepada orang yang menjalankan kedua-dua tugas tersebut."},{"t":"Menyediakan dan menyuap","a":"cal","p":["Basuh tangan sebelum menyediakan dan menyuap","Basuh tangan selepas tandas, lampin, najis","Sudu, cawan, mangkuk yang bersih","Ambil satu bahagian; buang lebihan yang disuap"],"v":"Basuh tangan dengan sabun sebelum menyediakan makanan dan sebelum menyuap bayi. Selepas menggunakan tandas, menukar lampin atau membersihkan najis, basuh tangan sebelum menyambung kerja penyediaan makanan. Gunakan sudu, cawan dan mangkuk yang bersih. Ambil satu bahagian untuk dihidangkan dan buang lebihan makanan daripada mangkuk yang sudah digunakan untuk menyuap."},{"t":"Makanan pada suhu bilik","a":"bowlgerm","p":["Makanan dimasak boleh tercemar jika terdedah","Kuman membiak jika dibiarkan terlalu lama","Hidang sebaik sahaja disediakan","Jangan melebihi 2 jam pada suhu bilik"],"v":"Makanan yang telah dimasak boleh tercemar jika dibiarkan terdedah. Kuman juga boleh membiak apabila makanan dibiarkan terlalu lama pada suhu bilik, walaupun bekasnya bertutup. Hidangkan makanan sebaik sahaja disediakan pada suhu yang sesuai untuk bayi. Jika makanan perlu disimpan, jangan biarkan ia berada pada suhu bilik melebihi dua jam."},{"t":"Air, bahan mentah dan ruang","a":"soap","p":["Air bersih dan selamat untuk memasak dan mencuci","Cuci bahan mentah","Meja, papan pemotong, perkakas bersih"],"v":"Gunakan air yang bersih dan selamat untuk memasak serta mencuci peralatan. Bersihkan bahan mentah yang perlu dicuci dan pastikan permukaan penyediaan serta peralatan makanan bayi bersih sebelum digunakan. Beri perhatian pada meja, papan pemotong dan perkakas yang turut digunakan untuk menyediakan makanan ahli keluarga yang lain."},{"t":"Masak sehingga sempurna","a":"cook","p":["Ayam, daging, ikan, hasil laut, telur","Elakkan makanan mentah atau separuh masak","Isi dalam bubur masak sepenuhnya","Lindungi makanan sehingga dihidang"],"v":"Masak makanan bayi sehingga sempurna, terutama ayam, daging, ikan, hasil laut dan telur. Elakkan memberi makanan mentah atau separuh masak. Jika ayam atau ikan dimasukkan ke dalam bubur, pastikan isi yang akan diberi kepada bayi telah masak sepenuhnya. Selepas memasak, lindungi makanan daripada pencemaran sehingga tiba waktu menghidang."},{"t":"Bekas bersih dan bertutup","a":"box","p":["Bekas bersih yang ditutup rapat","Asingkan bahagian untuk kemudian semasa menyediakan","Jangan biarkan di meja sepanjang pagi","Buang lebihan dan sampah dengan betul"],"v":"Gunakan bekas bersih yang boleh ditutup rapat. Jika satu bahagian hendak digunakan kemudian, asingkannya ketika makanan disediakan. Elakkan membiarkan makanan di atas meja sepanjang pagi untuk hidangan tengah hari. Pastikan tempat penyimpanan bersih. Lebihan makanan yang telah digunakan untuk menyuap bayi dan sampah makanan perlu dibuang dengan betul."},{"t":"Nasihat untuk di rumah","a":"check","p":["Tanya bila bayi biasanya makan","Simpan dengan selamat atau masak lebih dekat waktu makan","Penutup lindungi daripada lalat dan habuk","Had masa kurangkan pembiakan kuman"],"v":"Jika penjaga biasa memasak bubur pada awal pagi, tanya bila bayi biasanya makan. Jika jaraknya lama, bincangkan cara menyimpan makanan dengan selamat atau menyediakan hidangan lebih hampir dengan waktu makan. Jelaskan bahawa penutup melindungi makanan daripada lalat dan habuk, manakala had masa pada suhu bilik membantu mengurangkan risiko pembiakan kuman."}]},{"k":"E","t":"Gastroenteritis akut dan disenteri","s":[{"t":"Kenal pasti perubahan","a":"title","p":["Najis lebih kerap daripada biasa?","Masih mahu menyusu?","Bila lampin terakhir basah?","Sukar menyusu atau kurang kencing: nilai segera"],"v":"Bayangkan seorang ibu membawa bayinya untuk imunisasi dan memberitahu jururawat bahawa najis bayi berair sejak malam sebelumnya. Apabila ibu menyebut anaknya cirit-birit, dapatkan gambaran tentang apa yang berubah. Tanya sama ada najis lebih kerap daripada biasa, sama ada bayi masih mahu menyusu, dan bila kali terakhir lampinnya basah. Jika ibu menyebut kesukaran menyusu atau kurang kencing, pastikan bayi dinilai segera."},{"t":"Gejala gastroenteritis akut","a":"drop","p":["Najis lembik atau berair, lebih kerap","Muntah, sakit perut atau demam","Kebanyakan pulih; serius jika kehilangan air","Perhati minum atau menyusu dan air kencing"],"v":"Gastroenteritis akut boleh menyebabkan najis lembik atau berair yang lebih kerap daripada biasa. Anak juga boleh muntah, sakit perut atau demam. Kebanyakan kes pulih, namun keadaan boleh menjadi serius apabila anak kehilangan air badan. Terangkan bahawa keupayaan anak untuk minum atau menyusu dan jumlah air kencing perlu diperhatikan sepanjang tempoh dia sakit."},{"t":"Disenteri: cirit-birit berdarah","a":"blood","p":["Cirit-birit dengan darah dalam najis","Demam, sakit perut, loya, muntah, najis berlendir","Najis berdarah: bawa ke fasiliti kesihatan segera"],"v":"Disenteri merujuk kepada cirit-birit yang disertai darah dalam najis. Anak juga boleh mengalami demam, sakit perut, loya atau muntah, dan najis mungkin berlendir. Kehadiran darah perlu diberi perhatian. Jika penjaga melaporkan najis berdarah, nasihatkan supaya anak dibawa ke fasiliti kesihatan dengan segera untuk pemeriksaan dan rawatan awal.","w":1},{"t":"Tanda perlu rawatan segera","a":"warn","p":["Tidak boleh minum atau menyusu; muntah setiap kali; muntah hijau","Sawan, mengantuk luar biasa, sukar dikejutkan, tidak sedar","Cirit-birit berdarah; demam tinggi dan sangat tidak sihat","Dehidrasi: kurang kencing, mulut kering, mata cengkung, tiada air mata, lemah"],"v":"Nasihatkan penjaga supaya mendapatkan rawatan segera jika anak tidak boleh minum atau menyusu, muntah setiap kali minum atau menyusu, atau muntah berwarna hijau. Sawan, mengantuk luar biasa, sukar dikejutkan dan tidak sedarkan diri juga memerlukan tindakan segera. Begitu juga jika anak mengalami cirit-birit berdarah atau demam tinggi dan kelihatan sangat tidak sihat. Terangkan tanda dehidrasi menggunakan perkara yang boleh dilihat di rumah. Antaranya ialah kurang kencing atau lampin yang lebih jarang basah, mulut kering, mata cengkung, tiada air mata ketika menangis, dan anak kelihatan sangat lemah. Jika tanda ini muncul, bawa anak ke fasiliti kesihatan dengan segera.","w":1},{"t":"Kehilangan air dan rehidrasi","a":"dehyd","p":["Cirit-birit dan muntah menyebabkan kehilangan cecair","Masih boleh minum: ORS ikut nasihat klinikal","Tidak boleh minum, muntah setiap kali, dehidrasi: nilai segera"],"v":"Cirit-birit dan muntah menyebabkan kehilangan cecair. Jika anak masih boleh minum, anggota kesihatan boleh menerangkan penggunaan larutan rehidrasi oral, atau ORS, mengikut penilaian dan nasihat klinikal. Jika anak tidak mampu minum atau menyusu, muntah setiap kali diberi minum, atau menunjukkan tanda dehidrasi, keutamaannya ialah mendapatkan penilaian segera. Sampaikan kepada penjaga tindakan yang perlu diambil sebaik sahaja tanda tersebut muncul.","w":1},{"t":"Laluan jangkitan","a":"spread","p":["Makanan tercemar atau tidak masak sempurna","Air tidak selamat, peralatan tercemar","Najis atau muntah → tangan → mainan, botol, pemegang pintu","Di rumah dan di tempat jagaan"],"v":"Jangkitan boleh merebak melalui makanan tercemar atau tidak dimasak dengan sempurna, air yang tidak selamat dan peralatan yang tercemar. Kuman daripada najis atau muntah boleh berpindah melalui tangan ke mainan, pemegang pintu, botol susu atau peralatan makan. Situasi ini boleh berlaku di rumah dan di tempat jagaan. Apabila berkongsi contoh dengan penjaga, kaitkan langkah pencegahan dengan tempat anak makan, bermain atau ditukar lampin."},{"t":"Pencegahan dalam rutin harian","a":"soap","p":["Air bersih untuk minum, masak, bancuh susu, cuci","Basuh tangan sebelum sediakan dan menyuap","Bersihkan dan sterilkan botol dan puting","Makanan masak sempurna, bertutup; buang lebihan"],"v":"Gunakan air yang bersih dan selamat untuk minum, memasak, membancuh susu dan mencuci peralatan bayi. Basuh tangan sebelum menyediakan susu atau makanan dan sebelum menyuap anak. Bersihkan peralatan penyusuan dengan teliti dan sterilkan botol serta puting sebelum digunakan semula. Hidangkan makanan yang dimasak dengan sempurna, tutup dengan baik, dan buang lebihan makanan yang sudah disuap kepada bayi."},{"t":"Najis, muntah dan permukaan","a":"bin","p":["Bungkus lampin atau najis; tong sampah bertutup","Bersihkan permukaan yang tercemar","Basuh tangan dengan air bersih dan sabun","Kawal lalat, lipas dan tikus"],"v":"Bungkus lampin atau najis dengan baik sebelum membuangnya ke dalam tong sampah bertutup. Bersihkan permukaan yang tercemar dengan najis atau muntah. Selepas selesai, basuh tangan dengan air bersih dan sabun. Penjagaan kebersihan kawasan penyediaan makanan dan tempat pelupusan sampah juga membantu mengawal kehadiran lalat, lipas dan tikus."},{"t":"Sampaikan tanda bahaya","a":"check","p":["Kurang menyusu dan kurang kencing: nilai segera","Guna ayat yang jelas kepada ibu","Terangkan bila dan di mana mendapatkan rawatan"],"v":"Kita kembali kepada ibu yang membawa bayi untuk imunisasi. Jika bayi semakin kurang menyusu dan lampinnya jauh kurang basah daripada biasa, pastikan dia dinilai segera. Kepada ibu, gunakan penerangan yang jelas. “Bayi puan kurang menyusu dan kurang kencing. Keadaan ini boleh menjadi tanda kekurangan air. Dia perlu diperiksa segera.” Jika pendidikan diberi ketika anak sihat, terangkan bila keluarga perlu mendapatkan bantuan dan di mana mereka boleh mendapatkan rawatan. Pesanan itu penting apabila perubahan keadaan anak mula dikesan di rumah."},{"t":"Penutup","a":"check","p":["Pendidikan ikut umur anak dan keperluan penjaga","Semak: basuh tangan, susu dan makanan, tanda bahaya","Bahasa mudah: bila perlu ke fasiliti kesihatan","Terima kasih"],"v":"Sampaikan pendidikan ini pada waktu yang sesuai dengan umur anak dan keperluan penjaga. Antara perkara yang boleh disemak semasa lawatan KIA ialah amalan membasuh tangan, cara susu dan makanan dikendalikan, serta kefahaman penjaga tentang tanda bahaya. Apabila anak sedang mengalami cirit-birit, gunakan bahasa yang mudah difahami untuk menerangkan bila dia perlu dibawa segera ke fasiliti kesihatan. Terima kasih kerana mengikuti rakaman CME ini."}]}];
-
-const QUIZ=[
-{q:"Mengapakah mencuci tangan dengan sabun membantu menyingkirkan kuman?",o:["Sabun membunuh semua kuman serta-merta tanpa perlu dibilas","Molekul sabun memecahkan lemak dan protein kuman supaya mudah disingkirkan","Sabun menyejukkan kulit sehingga kuman tidak dapat hidup","Sabun menggantikan keperluan menggunakan air bersih"],c:1},
-{q:"Dalam 7 langkah mencuci tangan, apakah langkah selepas \"gosok belakang tangan\"?",o:["Bilas tangan dengan air bersih","Gosok setiap jari dan celah jari","Gosok kuku di tapak tangan","Keringkan tangan dengan kain"],c:2},
-{q:"Susu ibu perahan tidak boleh dibiarkan pada suhu bilik biasa (25 hingga 37°C) melebihi:",o:["1 jam","2 jam","4 jam","8 jam"],c:2},
-{q:"Antara berikut, yang manakah amalan BETUL bagi susu ibu perahan?",o:["Baki susu yang tidak habis disimpan semula untuk penyusuan seterusnya","Susu lama dicampur dengan susu baru supaya tidak membazir","Botol dan puting hanya perlu dibilas dengan air selepas penyusuan","Jangan campur susu lama dengan susu baru"],c:3},
-{q:"Semasa membancuh susu formula, air yang digunakan hendaklah telah dididihkan dan masih panas sekurang-kurangnya:",o:["40°C","50°C","60°C","70°C"],c:3},
-{q:"Susu formula yang telah dibancuh perlu dibuang jika dibiarkan pada suhu bilik melebihi:",o:["30 minit","2 jam","4 jam","6 jam"],c:1},
-{q:"Makanan pelengkap bayi perlu dimulakan pada umur:",o:["4 bulan, dan susu ibu dihentikan","6 bulan, di samping meneruskan penyusuan susu ibu","9 bulan, di samping meneruskan penyusuan susu ibu","12 bulan, dan susu ibu dihentikan"],c:1},
-{q:"Antara berikut, yang manakah amalan BETUL dalam penyediaan makanan bayi?",o:["Telur separa masak lebih berkhasiat untuk bayi","Makanan dibiarkan terbuka supaya cepat sejuk","Masak ayam, daging, ikan, hasil laut dan telur sehingga sempurna","Lebihan makanan yang telah disuap disimpan untuk hidangan seterusnya"],c:2},
-{q:"Disenteri ialah:",o:["Cirit-birit yang disertai darah dalam najis","Muntah tanpa cirit-birit","Najis keras yang jarang","Demam selepas imunisasi"],c:0},
-{q:"Antara berikut, yang manakah tanda yang memerlukan rawatan segera bagi kanak-kanak dengan gastroenteritis akut?",o:["Najis lembik sekali sehari","Muntah berwarna hijau","Menyusu seperti biasa","Kencing kerap dan jernih"],c:1}];
-
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY="cme-ge-v1";
-let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-/* Tampal Web app URL Apps Script (berakhir /exec) di sini supaya data direkod ke Google Sheet */
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyroxudaqJXqD6OBtIwK49MSOytcyzglmPnhiSJ6BOyAmwAJbTeBhFhKL5vmnXSHV8/exec";
-const GAS=typeof google!=="undefined"&&google.script&&google.script.run;
-function post(action,data){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data})}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error("fail");return j})}
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const words=s=>s.split(/\s+/).length;
 TOPICS.forEach(T=>T.s.forEach(x=>{x.d=Math.max(8,Math.round(words(x.v)/2.0)+3);x.c=x.v.split(/(?<=[.;])\s+/).flatMap(chunk);const L=x.v.length;let a=0;x.cw=x.c.map(c=>(a+=c.length+1)/L)}));
@@ -210,88 +243,226 @@ dehyd:()=>`${disc()}<path d="M200 50c-40 60-64 92-64 128a64 64 0 00128 0c0-36-24
 spread:()=>{const n=[["Makanan",200,50],["Air",320,150],["Tangan",270,260],["Botol",130,260],["Najis/muntah",80,150]];return `${disc()}<circle cx="200" cy="150" r="100" fill="none" stroke="#ffc93c" stroke-width="5" stroke-dasharray="10 10" class="hand" style="transform-origin:200px 150px"/>${germ(200,150,22,"#9be15d",0)}${n.map(([t,x,y])=>`<rect x="${x-55}" y="${y-18}" width="110" height="36" rx="18" fill="#fff"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="800" fill="#0b5d5e">${t}</text>`).join("")}`},
 bin:()=>`${disc()}<path d="M130 120h140l-14 140H144z" fill="#fff"/><g class="bob"><rect x="118" y="96" width="164" height="22" rx="10" fill="#ffc93c"/><rect x="180" y="84" width="40" height="14" rx="7" fill="#ffc93c"/></g><g transform="translate(300 80)"><ellipse cx="0" cy="0" rx="14" ry="10" fill="#3a2a00"/><ellipse cx="-8" cy="-10" rx="10" ry="6" fill="rgba(255,255,255,.7)"/><ellipse cx="8" cy="-10" rx="10" ry="6" fill="rgba(255,255,255,.7)"/><circle r="30" fill="none" stroke="#e8553f" stroke-width="6"/><line x1="-21" y1="21" x2="21" y2="-21" stroke="#e8553f" stroke-width="6"/></g>`};
 
+const BANK=[{"id": "A1", "t": "A", "q": "Dalam tujuh langkah membasuh tangan, apakah langkah selepas \"gosok belakang tangan\"?", "o": ["Bilas tangan dengan air bersih", "Gosok setiap jari dan celah jari", "Gosok hujung jari dan kuku pada tapak tangan", "Keringkan tangan dengan kain bersih"]}, {"id": "A2", "t": "A", "q": "Mengapakah perlu menyebut \"air bersih dan sabun\" dengan jelas semasa kaunseling, bukan sekadar \"basuh tangan\"?", "o": ["Kerana ada penjaga yang menganggap membilas tangan dengan air sahaja sudah memadai", "Kerana sabun lebih penting daripada air", "Kerana air bersih sukar didapati di rumah", "Kerana sabun boleh menggantikan proses membilas"]}, {"id": "A3", "t": "A", "q": "Antara berikut, yang manakah waktu penting penjaga bayi perlu membasuh tangan?", "o": ["Hanya apabila tangan kelihatan kotor", "Sebelum tidur sahaja", "Selepas menukar lampin dan sebelum menyentuh semula botol susu", "Selepas membaca buku"]}, {"id": "A4", "t": "A", "q": "Bahagian tangan manakah yang mudah terlepas apabila tangan dibasuh dengan tergesa-gesa?", "o": ["Tapak tangan", "Pergelangan tangan", "Bahagian atas lengan", "Celah jari dan kuku"]}, {"id": "A5", "t": "A", "q": "Bilakah pendidikan kebersihan tangan sebaik-baiknya dimulakan, dan kepada siapa?", "o": ["Selepas bayi mendapat cirit-birit, kepada ibu sahaja", "Semasa lawatan antenatal, kepada ibu dan ahli keluarga yang akan menjaga bayi", "Apabila bayi berumur enam bulan, kepada pengasuh sahaja", "Semasa bayi dimasukkan ke wad, kepada bapa sahaja"]}, {"id": "B1", "t": "B", "q": "Susu ibu perahan tidak boleh dibiarkan pada suhu bilik melebihi:", "o": ["1 jam", "2 jam", "4 jam", "8 jam"]}, {"id": "B2", "t": "B", "q": "Antara berikut, yang manakah amalan BETUL bagi susu ibu perahan?", "o": ["Susu yang baru diperah disimpan dalam bekas tersendiri, tidak dicampur dengan susu lama", "Baki susu yang tidak habis disimpan semula untuk penyusuan seterusnya", "Susu lama dicampur dengan susu baru supaya tidak membazir", "Botol dan puting hanya perlu dibilas dengan air selepas penyusuan"]}, {"id": "B3", "t": "B", "q": "Penjaga tidak pasti berapa lama susu ibu perahan telah berada di luar peti sejuk. Apakah nasihat yang betul?", "o": ["Panaskan semula susu itu sebelum diberi", "Campurkan dengan susu yang baru diperah", "Buang susu tersebut", "Berikan kepada bayi dengan segera"]}, {"id": "B4", "t": "B", "q": "Pensterilan botol dan puting amat ditekankan terutamanya bagi:", "o": ["Kanak-kanak berumur lima tahun", "Bayi yang hanya menyusu terus daripada ibu", "Tiada keperluan jika botol dibilas dengan air panas", "Bayi kecil, bayi pramatang atau bayi yang kurang sihat"]}, {"id": "B5", "t": "B", "q": "Bayi sudah minum daripada satu bekas susu ibu perahan dan masih ada baki. Apakah tindakan yang betul?", "o": ["Simpan baki dalam peti sejuk untuk penyusuan seterusnya", "Baki tidak disimpan semula untuk penyusuan seterusnya", "Campurkan baki dengan susu yang baru diperah", "Biarkan pada suhu bilik sehingga waktu penyusuan seterusnya"]}, {"id": "C1", "t": "C", "q": "Semasa membancuh susu formula serbuk, air yang telah dididihkan hendaklah masih panas sekurang-kurangnya:", "o": ["40°C", "50°C", "60°C", "70°C"]}, {"id": "C2", "t": "C", "q": "Susu formula yang telah dibancuh perlu dibuang jika dibiarkan pada suhu bilik melebihi:", "o": ["30 minit", "2 jam", "4 jam", "6 jam"]}, {"id": "C3", "t": "C", "q": "Susu formula yang dihantar ke taska atau rumah pengasuh perlu dilabel dengan:", "o": ["Nama bayi, jenis susu, tarikh dan masa penyediaan", "Nama bayi sahaja", "Jenama botol dan harga susu", "Nama pengasuh dan alamat taska"]}, {"id": "C4", "t": "C", "q": "Had dua jam bagi susu formula pada suhu bilik dikira bermula dari:", "o": ["Waktu bayi mula minum", "Waktu tin susu dibuka", "Waktu susu dibancuh", "Waktu susu menjadi sejuk"]}, {"id": "C5", "t": "C", "q": "Masih ada baki susu formula dalam botol selepas bayi selesai minum. Apakah tindakan yang betul?", "o": ["Simpan dalam peti sejuk untuk penyusuan seterusnya", "Panaskan semula dan beri dalam masa sejam", "Campurkan dengan bancuhan baharu", "Buang baki tersebut walaupun susu masih kelihatan elok"]}, {"id": "D1", "t": "D", "q": "Makanan pelengkap bayi perlu dimulakan pada umur:", "o": ["4 bulan, dan susu ibu dihentikan", "6 bulan, sambil meneruskan penyusuan susu ibu", "9 bulan, sambil meneruskan penyusuan susu ibu", "12 bulan, dan susu ibu dihentikan"]}, {"id": "D2", "t": "D", "q": "Antara berikut, yang manakah amalan BETUL dalam penyediaan makanan bayi?", "o": ["Telur separuh masak lebih berkhasiat untuk bayi", "Masak ayam, daging, ikan, hasil laut dan telur sehingga sempurna", "Makanan dibiarkan terbuka supaya cepat sejuk", "Lebihan makanan yang telah disuap disimpan untuk hidangan seterusnya"]}, {"id": "D3", "t": "D", "q": "Makanan bayi yang telah dimasak dan perlu disimpan tidak boleh dibiarkan pada suhu bilik melebihi:", "o": ["30 minit", "2 jam", "4 jam", "6 jam"]}, {"id": "D4", "t": "D", "q": "Apakah yang perlu dilakukan terhadap lebihan makanan dalam mangkuk yang sudah digunakan untuk menyuap bayi?", "o": ["Buang lebihan makanan tersebut", "Simpan untuk hidangan seterusnya", "Tutup dan biarkan di atas meja", "Campurkan dengan bubur yang baru dimasak"]}, {"id": "D5", "t": "D", "q": "Apakah fungsi utama menutup bekas makanan bayi?", "o": ["Membolehkan makanan dibiarkan pada suhu bilik sepanjang hari", "Menggantikan keperluan memasak makanan dengan sempurna", "Melindungi makanan daripada lalat dan habuk", "Menghalang semua kuman daripada membiak walaupun dibiarkan lama"]}, {"id": "E1", "t": "E", "q": "Disenteri ialah:", "o": ["Muntah tanpa cirit-birit", "Najis keras yang jarang", "Demam selepas imunisasi", "Cirit-birit yang disertai darah dalam najis"]}, {"id": "E2", "t": "E", "q": "Antara berikut, yang manakah tanda yang memerlukan rawatan segera bagi kanak-kanak dengan gastroenteritis akut?", "o": ["Najis lembik sekali sehari", "Muntah berwarna hijau", "Menyusu seperti biasa", "Kencing kerap dan jernih"]}, {"id": "E3", "t": "E", "q": "Antara berikut, yang manakah tanda dehidrasi yang boleh dikenal pasti oleh penjaga di rumah?", "o": ["Mulut kering, mata cengkung dan tiada air mata ketika menangis", "Kencing lebih kerap daripada biasa", "Anak aktif bermain", "Anak menyusu seperti biasa"]}, {"id": "E4", "t": "E", "q": "Bagaimanakah lampin atau najis bayi perlu dibuang?", "o": ["Dibiarkan di lantai sehingga kering", "Dibuang ke dalam longkang", "Dibungkus dengan baik dan dibuang ke dalam tong sampah bertutup", "Diletakkan di dalam bakul terbuka"]}, {"id": "E5", "t": "E", "q": "Semasa imunisasi, ibu memaklumkan bayinya semakin kurang menyusu dan lampinnya jauh kurang basah daripada biasa. Apakah tindakan yang betul?", "o": ["Nasihatkan ibu memerhati di rumah selama tiga hari", "Nasihatkan ibu memberi susu formula yang lebih pekat", "Teruskan imunisasi tanpa tindakan lanjut", "Pastikan bayi dinilai dengan segera"]}];
+const BK=Object.fromEntries(BANK.map(x=>[x.id,x]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="cme-pkdbp-gea-v3",AGREE="cme-pkdbp-setuju";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyroxudaqJXqD6OBtIwK49MSOytcyzglmPnhiSJ6BOyAmwAJbTeBhFhKL5vmnXSHV8/exec";
+const LULUS=8,MAKS=2;
+function post(action,data,keep){const p=fetch(SCRIPT_URL,{method:"POST",keepalive:!!keep,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data})}).then(r=>r.json());
+return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),25000))])}
+const auth=()=>({telefon:S.p.telefon,token:S.p.token});
+const MSG={TEL:"Nombor telefon tidak sah. Contoh: 0123456789.",NAMA:"Sila isi nama penuh seperti dalam kad pengenalan.",LENGKAP:"Sila isi jawatan dan pilih klinik.",
+TIDAK_SEPADAN:"Nombor telefon ini telah didaftarkan dengan nama lain. Sila semak ejaan nama anda (seperti semasa mendaftar).",TIADA:"Tiada rekod untuk nombor telefon ini. Jika anda belum pernah mendaftar, pilih \"Peserta baharu\".",
+AUTH:"Sesi anda tidak sah. Sila log masuk semula.",VIDEO:"Sila selesaikan kelima-lima video dahulu.",HABIS:"Anda telah menggunakan kedua-dua cubaan kuiz.",LULUS:"Anda telah lulus kuiz ini."};
+const NET="Tidak dapat menghubungi pelayan. Semak sambungan internet dan cuba lagi.";
+const normTel=t=>{let d=String(t||"").replace(/\D/g,"");if(d.startsWith("60"))d="0"+d.slice(2);return d};
+const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})};
+
 /* ---------- views ---------- */
-const views=["vReg","vHome","vPlay","vQuiz","vDone"];
+const views=["vIntro","vReg","vHome","vPlay","vQuiz","vDone"];
 const show=v=>{views.forEach(x=>$(x).classList.toggle("hide",x!==v));rail(v);window.scrollTo(0,0)};
-const done=i=>!!(S.v&&S.v[i]);
+const vr=i=>(S.v&&S.v[TOPICS[i].k])||{};
+const done=i=>!!vr(i).selesai;
 const allDone=()=>TOPICS.every((_,i)=>done(i));
-function rail(v){const items=[["Daftar",!!S.nama,v==="vReg"]].concat(TOPICS.map((T,i)=>["Video "+(i+1),done(i),v==="vPlay"&&cur===i]),[["Kuiz",!!S.res,v==="vQuiz"]]);$("rail").innerHTML=items.map(([t,ok,on])=>`<span class="${on?"on":ok?"ok":""}">${ok&&!on?"✓ ":""}${t}</span>`).join("")}
-function home(){
-$("hi").textContent="Hai, "+S.nama;
-$("lessons").innerHTML=TOPICS.map((T,i)=>{const d=done(i),lock=i>0&&!done(i-1);return `<div class="les ${d?"done":""} ${lock?"lock":""}"><div class="n">${d?"✓":T.k}</div><div><h3>${esc(T.t)}</h3><p>${fmt(tDur(T))} min · ${d?"Selesai ditonton":lock?"Selesaikan video sebelumnya dahulu":"Belum ditonton"}</p></div><button class="btn ${d?"alt":""}" data-i="${i}" ${lock?"disabled":""}>${d?"Tonton semula":"Tonton"}</button></div>`}).join("");
-$("goQuiz").disabled=!allDone();$("quizNote").textContent=allDone()?"Semua video selesai. Kuiz kini dibuka.":"Kuiz dibuka selepas semua video selesai.";
+const kz=()=>S.kz||(S.kz={cubaan:[],lulus:0});
+function rail(v){const n=TOPICS.filter((_,i)=>done(i)).length,K=kz();
+const items=[["Daftar",!!S.p,v==="vIntro"||v==="vReg"],["Video "+n+"/5",n===5,v==="vHome"||v==="vPlay"],["Kuiz"+(K.cubaan.length?" ("+K.cubaan.length+"/"+MAKS+")":""),!!K.lulus,v==="vQuiz"],["Sijil",!!K.lulus,v==="vDone"&&!!K.lulus]];
+$("rail").innerHTML=items.map(([t,ok,on])=>`<span class="${on?"on":ok?"ok":""}">${ok&&!on?"✓ ":""}${t}</span>`).join("")}
+
+/* ---------- intro + registration ---------- */
+try{$("setuju").checked=localStorage.getItem(AGREE)==="1"}catch(e){}
+$("goReg").disabled=!$("setuju").checked;
+$("setuju").addEventListener("change",()=>{$("goReg").disabled=!$("setuju").checked;try{localStorage.setItem(AGREE,$("setuju").checked?"1":"0")}catch(e){}});
+$("goReg").addEventListener("click",()=>{if($("setuju").checked){regMode("baru");show("vReg")}});
+$("regBack").addEventListener("click",()=>show("vIntro"));
+let mode="baru";
+function regMode(m){mode=m;$("tBaru").classList.toggle("on",m==="baru");$("tSambung").classList.toggle("on",m==="sambung");$("newOnly").classList.toggle("hide",m!=="baru");$("regErr").textContent="";
+$("regLead").textContent=m==="baru"?"Isi maklumat di bawah. Pastikan nama dieja dengan betul kerana nama ini akan dicetak pada sijil.":"Masukkan nama dan nombor telefon yang sama seperti semasa mendaftar. Anda akan disambung dari tempat anda berhenti.";
+$("regBtn").textContent=m==="baru"?"Daftar dan mula":"Sambung semula"}
+$("tBaru").addEventListener("click",()=>regMode("baru"));$("tSambung").addEventListener("click",()=>regMode("sambung"));
+$("fReg").addEventListener("submit",e=>{e.preventDefault();const n=$("nama").value.trim().replace(/\s+/g," "),t=normTel($("telefon").value),j=$("jawatan").value.trim(),k=$("klinik").value;
+const err=m=>{$("regErr").textContent=m};
+if(n.replace(/[^a-z]/gi,"").length<3)return err(MSG.NAMA);
+if(!/^0\d{8,10}$/.test(t))return err(MSG.TEL);
+if(mode==="baru"&&(!j||!k))return err(MSG.LENGKAP);
+const b=$("regBtn"),lbl=b.textContent;b.disabled=true;b.textContent="Menyemak...";err("");
+post("daftar",{mode,nama:n,telefon:t,jawatan:j,klinik:k}).then(r=>{b.disabled=false;b.textContent=lbl;if(!r||!r.ok)return err(MSG[r&&r.kod]||NET);
+S={};apply(r);if(r.sambung&&mode==="baru")setTimeout(()=>alertNote("Rekod anda sudah wujud. Anda disambung dari tempat anda berhenti."),50);route()},()=>{b.disabled=false;b.textContent=lbl;err(NET)})});
+function alertNote(m){$("homeLead").textContent=m}
+function apply(r){S.p=r.peserta;S.v=S.v||{};const sv=r.v||{};TOPICS.forEach(T=>{const a=S.v[T.k]||{},b=sv[T.k]||{};S.v[T.k]={pos:Math.max(+a.pos||0,+b.pos||0),saat:Math.max(+a.saat||0,+b.saat||0),selesai:a.selesai||b.selesai||""}});
+const K=r.kz||{};S.kz={cubaan:K.cubaan||[],lulus:K.lulus||0,ref:K.ref||"",tarikh:K.tarikh||"",aktif:(S.kz&&S.kz.aktif)||null};save()}
+function route(){const K=kz();if(K.lulus||K.cubaan.length)result();else home()}
+$("out").addEventListener("click",()=>{S={};save();$("fReg").reset();show("vIntro")});
+
+/* ---------- home ---------- */
+function home(){if(!S.p){show("vIntro");return}
+$("hi").textContent="Hai, "+S.p.nama;const free=allDone(),K=kz();
+$("lessons").innerHTML=TOPICS.map((T,i)=>{const r=vr(i),d=!!r.selesai,tot=tDur(T),part=!d&&r.pos>3,lock=d&&!free;
+const st=d?(free?"Selesai. Boleh ditonton semula.":"Selesai ditonton. Boleh ditonton semula selepas semua video selesai."):part?"Ditonton "+fmt(r.pos)+" daripada "+fmt(tot):"Belum ditonton";
+const lab=d?(free?"Tonton semula":"Selesai"):part?"Sambung":"Mula";
+return `<div class="les ${d?"done":part?"part":""}"><div class="n">${d?"✓":T.k}</div><div><h3>${esc(T.t)}</h3><p>${fmt(tot)} min · ${st}</p>${part?`<div class="prog"><i style="width:${Math.min(100,r.pos/tot*100).toFixed(1)}%"></i></div>`:""}</div><button class="btn ${d?"alt":""}" data-i="${i}" ${lock?"disabled":""}>${lab}</button></div>`}).join("");
+const left=MAKS-K.cubaan.length;
+$("goQuiz").disabled=!free||!!K.lulus||left<=0;
+$("goQuiz").textContent=K.cubaan.length?"Jawab kuiz (cubaan kedua)":"Jawab kuiz 10 soalan";
+$("quizNote").textContent=!free?"Kuiz dibuka selepas kelima-lima video selesai.":K.lulus?"Anda telah lulus kuiz.":left<=0?"Kedua-dua cubaan kuiz telah digunakan.":K.cubaan.length?"Cubaan kedua menggunakan set soalan baharu.":"Semua video selesai. Anda boleh menonton semula mana-mana video atau terus menjawab kuiz.";
+if(K.cubaan.length){$("goQuiz").insertAdjacentHTML?0:0}
 show("vHome")}
 $("lessons").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b&&!b.disabled)open(+b.dataset.i)});
-$("fReg").addEventListener("submit",e=>{e.preventDefault();const n=$("nama").value.trim().replace(/\s+/g," "),k=$("klinik").value.trim().replace(/\s+/g," ");
-if(n.length<3||!k){$("regErr").textContent="Sila isi nama penuh dan pilih klinik.";return}
-const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),rg={id,nama:n,klinik:k};
-const go=()=>{S={id,nama:n,klinik:k,mula:new Date().toISOString(),v:{}};save();home()};
-const chk=j=>{btn.disabled=false;btn.textContent="Daftar dan mula";if(j&&j.sudah){$("regErr").textContent="Rekod "+n+" ("+k+") sudah ada: kuiz telah dihantar sebelum ini dengan markah "+j.markah+"/10. Anda tidak perlu mengulang CME ini.";return}go()};
-const btn=e.submitter||document.querySelector("#fReg button");btn.disabled=true;btn.textContent="Menyemak...";$("regErr").textContent="";
-if(GAS)google.script.run.withSuccessHandler(chk).withFailureHandler(()=>chk(null)).register(rg);
-else if(SCRIPT_URL)Promise.race([post("register",rg),new Promise((_,r)=>setTimeout(r,15000))]).then(chk,()=>chk(null));else chk(null)});
+
+/* ---------- progress sync ---------- */
+let lastSync=0,lastLocal=0;
+function setPos(pos,force){if(cur<0)return;const k=TOPICS[cur].k,r=S.v[k]||(S.v[k]={});if(!r.selesai)r.pos=Math.max(+r.pos||0,pos);const now=Date.now();
+if(force||now-lastLocal>4000){lastLocal=now;save()}
+if(force||now-lastSync>30000){lastSync=now;sync(k,!!force)}}
+function sync(k,keep){if(!S.p)return;const r=S.v[k]||{};post("kemajuan",Object.assign(auth(),{k,pos:Math.round(+r.pos||0),saat:Math.round(+r.saat||0),selesai:!!r.selesai}),keep).then(j=>{if(j&&!j.ok&&j.kod==="AUTH"){S={};save();show("vIntro")}},()=>{S.unsynced=1;save()})}
 
 /* ---------- player ---------- */
-let cur=-1,si=0,st=0,playing=false,raf=0,last=0,voice=null,useVoice=false,speaking=0,watched=0;
-let VID=null,maxT=0,IMG=null,AUD=null,au=null,aMuted=false;
+let cur=-1,si=0,st=0,playing=false,raf=0,last=0,voice=null,useVoice=false,speaking=0,free=false;
+let VID=null,maxT=0,IMG=null,AUD=null,au=null,aMuted=false,startAt=0;
 function pickVoice(){if(AUD||VID){$("vo").disabled=false;$("vo").textContent="Suara: "+(aMuted?"OFF":"ON");return}const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=vs.find(v=>/^ms[-_]/i.test(v.lang))||vs.find(v=>/malay|melayu/i.test(v.name))||null;$("vo").textContent=voice?("Suara: "+(useVoice?"ON":"OFF")):"Sari kata";$("vo").disabled=!voice}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(text){if(AUD){const id=TOPICS[cur].k+(si+1);if(au)au.pause();au=null;speaking=0;if(!AUD[id])return;au=new Audio("audio/"+id+".mp3");au.muted=aMuted;speaking=1;au.onended=au.onerror=()=>{speaking=0};au.play().catch(()=>{speaking=0});return}if(!useVoice||!voice)return;speechSynthesis.cancel();speaking=0;text.split(/(?<=[.;])\s+/).flatMap(chunk).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.onstart=()=>{$("cap").textContent=p};u.voice=voice;u.lang=voice.lang;u.rate=1;speaking++;u.onend=u.onerror=()=>{speaking=Math.max(0,speaking-1)};speechSynthesis.speak(u)})}
+function speak(text){if(AUD){const id=TOPICS[cur].k+(si+1);if(au)au.pause();au=null;speaking=0;if(!AUD[id])return;au=new Audio("audio/"+id+".mp3");au.muted=aMuted;speaking=1;au.onended=au.onerror=()=>{speaking=0};au.play().catch(()=>{speaking=0});return}if(!useVoice||!voice)return;speechSynthesis.cancel();speaking=0;text.split(/(?<=[.;])\s+/).flatMap(chunk).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.voice=voice;u.lang=voice.lang;u.rate=.95;speaking++;u.onend=u.onerror=()=>{speaking=Math.max(0,speaking-1)};speechSynthesis.speak(u)})}
 function hush(){if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();speaking=0}
 const vm=()=>!!(VID&&cur>=0&&VID[TOPICS[cur].k]),V=$("vid");
-function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;watched=0;playing=false;maxT=0;$("stage").classList.toggle("vmode",vm());if(vm()){V.src="video/Topik-"+TOPICS[i].k+".mp4";V.muted=aMuted;vbar()}else{V.removeAttribute("src");renderScene()}ov("Video "+(i+1)+": "+TOPICS[i].t,"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. Video tidak boleh dipercepat atau dilangkau. Video akan berhenti jika anda menukar tab.","Mula tonton");show("vPlay")}
+function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;playing=false;const r=vr(i);free=allDone();maxT=free?1e9:(+r.pos||0);startAt=free?0:(+r.pos||0);
+$("bar").classList.toggle("free",free&&vm());$("playNote").textContent=free?"Mod tonton semula: anda boleh klik pada bar kemajuan untuk ke bahagian lain.":"Jika anda keluar, video akan disambung dari tempat anda berhenti.";
+$("stage").classList.toggle("vmode",vm());
+if(vm()){V.src="video/Topik-"+TOPICS[i].k+".mp4";V.muted=aMuted;const go=()=>{try{V.currentTime=Math.min(startAt,(V.duration||1e9)-1)}catch(e){}vbar()};if(V.readyState>=1)go();else V.addEventListener("loadedmetadata",go,{once:true});vbar()}
+else{V.removeAttribute("src");let a=0;si=0;if(startAt>0){const T=TOPICS[i];while(si<T.s.length-1&&a+T.s[si].d<=startAt){a+=T.s[si].d;si++}}renderScene()}
+const res=!free&&startAt>3;
+ov("Video "+TOPICS[i].k+": "+TOPICS[i].t,(res?"Anda akan menyambung dari minit "+fmt(startAt)+". ":"Tempoh "+fmt(tDur(TOPICS[i]))+" minit. ")+(free?"Mod tonton semula.":"Video tidak boleh dipercepat atau dilangkau, dan akan berhenti jika anda menukar tab."),res?"Sambung tonton":"Mula tonton");show("vPlay")}
 function ov(t,p,b){$("ovT").textContent=t;$("ovP").textContent=p;$("ovB").textContent=b;$("ov").classList.remove("hide")}
 function renderScene(){const T=TOPICS[cur],x=T.s[si],n=x.p.length;
 $("kick").textContent="Topik "+T.k+" · Babak "+(si+1)+" / "+T.s.length;$("sTitle").textContent=x.t;
 $("pts").innerHTML=x.p.map((p,j)=>`<li class="${x.w?"warn":""}" data-at="${(0.8+j*Math.min(4,(x.d-2)/Math.max(1,n))).toFixed(1)}">${esc(p)}</li>`).join("");
-const id=T.k+(si+1),sc=$("scene");sc.querySelectorAll(".pic").forEach(e=>e.remove());if(IMG&&IMG[id]){sc.classList.add("img");$("art").innerHTML="";const d=document.createElement("div");d.className="pic";d.setAttribute("role","img");d.setAttribute("aria-label",x.t);const o=["60% 45%","40% 55%","55% 60%","45% 40%"][si%4];d.innerHTML=`<i style="background-image:url('img/${id}.${IMG[id]}');--d:${x.d}s;--o:${o};--tx:${si%2?"2%":"-2%"};--ty:${si%3?"-1%":"1%"}"></i>`;sc.append(d);const nx=T.s[si+1]?T.k+(si+2):"";if(nx&&IMG[nx])new Image().src=`img/${nx}.${IMG[nx]}`}else{sc.classList.remove("img");$("art").innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(x.t)}">${ART[x.a]()}</svg>`}$("cap").textContent=x.c[0];document.querySelectorAll("#art .tile").forEach((t,j,all)=>t.dataset.at=(0.6+j*(x.d-2)/all.length).toFixed(1));tick(0)}
+const id=T.k+(si+1),sc=$("scene");sc.querySelectorAll(".pic").forEach(e=>e.remove());if(IMG&&IMG[id]){sc.classList.add("img");$("art").innerHTML="";const d=document.createElement("div");d.className="pic";d.setAttribute("role","img");d.setAttribute("aria-label",x.t);const o=["60% 45%","40% 55%","55% 60%","45% 40%"][si%4];d.innerHTML=`<i style="background-image:url('img/${id}.${IMG[id]}');--d:${x.d}s;--o:${o}"></i>`;sc.append(d)}else{sc.classList.remove("img");$("art").innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(x.t)}">${(ART[x.a]||ART.title)()}</svg>`}
+document.querySelectorAll("#scene [data-at]").forEach(el=>el.classList.remove("on"))}
+const before=()=>TOPICS[cur].s.slice(0,si).reduce((a,y)=>a+y.d,0);
 function tick(dt){const T=TOPICS[cur],x=T.s[si];st+=dt;
 if(!(useVoice&&voice)||AUD){const f=AUD&&au&&au.duration?au.currentTime/au.duration:st/Math.max(1,x.d-1.5),k=x.cw.findIndex(w=>f<w);const c=x.c[k<0?x.c.length-1:k];if($("cap").textContent!==c)$("cap").textContent=c}
 document.querySelectorAll("#scene [data-at]").forEach(el=>el.classList.toggle("on",st>=+el.dataset.at));
-const before=T.s.slice(0,si).reduce((a,y)=>a+y.d,0),tot=tDur(T),el=before+Math.min(st,x.d);
-$("barI").style.width=(el/tot*100).toFixed(2)+"%";$("tm").textContent=fmt(el)+" / "+fmt(tot);
+const tot=tDur(T),el=before()+Math.min(st,x.d);
+$("barI").style.width=(el/tot*100).toFixed(2)+"%";$("tm").textContent=fmt(el)+" / "+fmt(tot);if(!free)setPos(before());
 if(st>=x.d&&!((AUD||useVoice)&&speaking>0)){if(si<T.s.length-1){si++;st=0;renderScene();speak(T.s[si].v)}else finish()}}
-function loop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;watched+=dt;tick(dt);raf=requestAnimationFrame(loop)}
-function play(){if(playing)return;if(vm()){playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";V.playbackRate=1;V.play().catch(()=>{playing=false;pause()});last=performance.now();raf=requestAnimationFrame(vloop);return}playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";st=0;renderScene();speak(TOPICS[cur].s[si].v);last=performance.now();raf=requestAnimationFrame(loop)}
-function pause(msg){if(!playing)return;playing=false;cancelAnimationFrame(raf);hush();if(vm()){V.pause();$("stage").classList.add("paused");$("pp").textContent="Main";ov("Video dijeda",msg||"Tekan Sambung untuk meneruskan dari tempat anda berhenti.","Sambung");return}$("stage").classList.add("paused");$("pp").textContent="Main";ov("Video dijeda",msg||"Tekan Sambung untuk meneruskan. Babak semasa akan dimainkan semula dari awal.","Sambung")}
+function addWatch(dt){if(cur<0)return;const r=S.v[TOPICS[cur].k]||(S.v[TOPICS[cur].k]={});r.saat=(+r.saat||0)+dt}
+function loop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;addWatch(dt);tick(dt);raf=requestAnimationFrame(loop)}
+function play(){if(playing)return;playing=true;$("stage").classList.remove("paused");$("ov").classList.add("hide");$("pp").textContent="Jeda";last=performance.now();
+if(vm()){V.playbackRate=1;V.play().catch(()=>{playing=false;pause()});raf=requestAnimationFrame(vloop);return}
+st=0;renderScene();speak(TOPICS[cur].s[si].v);raf=requestAnimationFrame(loop)}
+function pause(msg){if(!playing)return;playing=false;cancelAnimationFrame(raf);hush();if(vm())V.pause();$("stage").classList.add("paused");$("pp").textContent="Main";if(!free)setPos(vm()?maxT:before(),true);
+ov("Video dijeda",msg||(vm()?"Tekan Sambung untuk meneruskan dari tempat anda berhenti.":"Tekan Sambung untuk meneruskan. Babak semasa akan dimainkan semula dari awal."),"Sambung")}
 function vbar(){const tot=V.duration||tDur(TOPICS[cur]),el=V.currentTime||0;$("barI").style.width=(el/tot*100).toFixed(2)+"%";$("tm").textContent=fmt(el)+" / "+fmt(tot)}
-function vloop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;if(!V.paused)watched+=dt;vbar();raf=requestAnimationFrame(vloop)}
-V.addEventListener("timeupdate",()=>{if(V.currentTime<=maxT+1.5)maxT=Math.max(maxT,V.currentTime)});
-V.addEventListener("seeking",()=>{if(V.currentTime>maxT+1)V.currentTime=maxT});
+function vloop(t){if(!playing)return;const dt=Math.min(.25,(t-last)/1000);last=t;if(!V.paused)addWatch(dt);vbar();raf=requestAnimationFrame(vloop)}
+V.addEventListener("timeupdate",()=>{if(free)return;if(V.currentTime<=maxT+1.5)maxT=Math.max(maxT,V.currentTime);setPos(maxT)});
+V.addEventListener("seeking",()=>{if(!free&&V.currentTime>maxT+1)V.currentTime=maxT});
 V.addEventListener("ratechange",()=>{if(V.playbackRate!==1)V.playbackRate=1});
-V.addEventListener("ended",()=>{if(vm()&&maxT>=V.duration-2)finish();else if(vm()){V.currentTime=maxT;V.play()}});
+V.addEventListener("ended",()=>{if(!vm())return;if(free){playing=false;cancelAnimationFrame(raf);ov("Tamat","Video telah tamat.","Kembali ke senarai video");$("ovB").dataset.next="home";return}if(maxT>=V.duration-2)finish();else{V.currentTime=maxT;V.play()}});
 V.addEventListener("pause",()=>{if(playing&&!V.ended)pause()});
 V.addEventListener("contextmenu",e=>e.preventDefault());
 V.addEventListener("error",()=>{if(vm()&&cur>=0){VID[TOPICS[cur].k]=0;const i=cur;$("stage").classList.remove("vmode");playing=false;cancelAnimationFrame(raf);open(i)}});
-function finish(){playing=false;cancelAnimationFrame(raf);hush();if(vm())V.pause();S.v[cur]={selesai:new Date().toISOString(),saat:Math.round(watched)};save();rail("vPlay");
-const nx=cur+1<TOPICS.length;ov("Video "+(cur+1)+" selesai",nx?"Teruskan ke video seterusnya.":"Kelima-lima video selesai. Anda kini boleh menjawab kuiz.",nx?"Video seterusnya":"Ke kuiz");$("ovB").dataset.next="1"}
-$("ovB").addEventListener("click",()=>{if($("ovB").dataset.next){delete $("ovB").dataset.next;if(cur+1<TOPICS.length)open(cur+1);else quiz();return}play()});
+$("bar").addEventListener("click",e=>{if(!free||!vm()||!V.duration)return;const b=$("bar").getBoundingClientRect();V.currentTime=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*V.duration;vbar()});
+function finish(){playing=false;cancelAnimationFrame(raf);hush();if(vm())V.pause();const k=TOPICS[cur].k,r=S.v[k]||(S.v[k]={});
+if(!r.selesai){r.selesai=new Date().toISOString();r.pos=Math.round(vm()?V.duration||maxT:tDur(TOPICS[cur]))}save();sync(k,true);rail("vPlay");
+const left=TOPICS.filter((_,i)=>!done(i));
+ov("Video "+k+" selesai",left.length?"Video yang belum selesai: "+left.map(T=>T.k).join(", ")+".":"Kelima-lima video selesai. Anda boleh menonton semula mana-mana video atau terus menjawab kuiz.","Kembali ke senarai video");$("ovB").dataset.next="home"}
+$("ovB").addEventListener("click",()=>{if($("ovB").dataset.next){delete $("ovB").dataset.next;home();return}play()});
 $("pp").addEventListener("click",()=>playing?pause():play());
 $("vo").addEventListener("click",()=>{if(AUD||vm()){aMuted=!aMuted;if(au)au.muted=aMuted;V.muted=aMuted;pickVoice();return}if(!voice)return;useVoice=!useVoice;pickVoice();if(!useVoice)hush();else if(playing){st=0;renderScene();speak(TOPICS[cur].s[si].v)}});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)pause("Video berhenti kerana anda meninggalkan tab ini. Tekan Sambung untuk meneruskan.")});
-$("back").addEventListener("click",()=>{playing=false;cancelAnimationFrame(raf);hush();V.pause();home()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pause("Video berhenti kerana anda meninggalkan tab ini. Tekan Sambung untuk meneruskan.");if(cur>=0&&!free&&S.p)sync(TOPICS[cur].k,true)}});
+window.addEventListener("pagehide",()=>{if(cur>=0&&!free&&S.p&&!$("vPlay").classList.contains("hide"))sync(TOPICS[cur].k,true)});
+$("back").addEventListener("click",()=>{if(playing)pause();playing=false;cancelAnimationFrame(raf);hush();V.pause();home()});
 
 /* ---------- quiz ---------- */
-function quiz(){if(!allDone()){home();return}if(S.res){result();return}
-$("qs").innerHTML=QUIZ.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join("")}</div>`).join("");show("vQuiz")}
+let Q=null;
+function quiz(){const K=kz();if(!allDone()){home();return}if(K.lulus||K.cubaan.length>=MAKS){result();return}
+const b=$("goQuiz");b.disabled=true;const lbl=b.textContent;b.textContent="Menyediakan soalan...";
+post("kuiz",auth()).then(r=>{b.textContent=lbl;b.disabled=false;if(!r||!r.ok){$("quizNote").textContent=MSG[r&&r.kod]||NET;return}
+Q={cubaan:r.cubaan,ids:r.ids};$("qTitle").textContent="Kuiz 10 soalan · Cubaan "+(r.cubaan===1?"pertama":"kedua");
+$("qs").innerHTML=Q.ids.map((id,i)=>{const x=BK[id];return `<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join("")}</div>`}).join("");$("qErr").textContent="";show("vQuiz")},()=>{b.textContent=lbl;b.disabled=false;$("quizNote").textContent=NET})}
 $("goQuiz").addEventListener("click",quiz);
-$("fQuiz").addEventListener("submit",e=>{e.preventDefault();const ans=QUIZ.map((_,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
+$("qBack").addEventListener("click",home);
+$("fQuiz").addEventListener("submit",e=>{e.preventDefault();if(!Q)return;const ans=Q.ids.map((_,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
 const miss=ans.map((a,i)=>a<0?i+1:0).filter(Boolean);if(miss.length){$("qErr").textContent="Sila jawab soalan: "+miss.join(", ");return}
-const sc=ans.reduce((a,v,i)=>a+(v===QUIZ[i].c?1:0),0);S.res={ans,sc,masa:new Date().toISOString(),sync:"pending"};save();send();result()});
-function payload(){return{id:S.id,nama:S.nama,klinik:S.klinik,mula:S.mula,videos:TOPICS.map((_,i)=>S.v[i]||{}),jawapan:S.res.ans,markah:S.res.sc,hantar:S.res.masa}}
-function send(){const r=S.res;if(!GAS&&!SCRIPT_URL){r.sync="preview";save();syncNote();return}$("cSync").textContent="Menghantar keputusan...";
-const ok=j=>{r.sync="ok";if(j&&j.sudah){r.sudah=1;r.rasmi=j.markah}save();syncNote()};
-if(!GAS){post("submit",payload()).then(ok,()=>{r.sync="fail";save();syncNote()});return}
-google.script.run.withSuccessHandler(ok).withFailureHandler(()=>{r.sync="fail";save();syncNote()}).submitResult(payload())}
-function syncNote(){const s=S.res.sync,el=$("cSync");el.innerHTML="";el.textContent=s==="ok"?(S.res.sudah?"Rekod anda sudah ada sebelum ini. Markah rasmi yang direkod: "+S.res.rasmi+"/10.":"Keputusan telah dihantar dan direkod."):s==="preview"?"Mod pratonton: keputusan tidak dihantar ke mana-mana.":s==="fail"?"Keputusan belum dihantar. ":"Menghantar keputusan...";
-if(s==="fail"){const b=document.createElement("button");b.className="btn";b.textContent="Cuba hantar semula";b.onclick=send;el.appendChild(b)}}
-function result(){const r=S.res;$("cName").textContent=S.nama;$("cKlinik").textContent=S.klinik;$("cScore").textContent=r.sc+" / 10";$("cDate").textContent=new Date(r.masa).toLocaleString("ms-MY");syncNote();
-$("review").innerHTML=QUIZ.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<div class="opt ${j===x.c?"right":j===r.ans[i]?"wrong":""}">${j===x.c?"✓":j===r.ans[i]?"✗":"·"} ${esc(o)}</div>`).join("")}</div>`).join("");show("vDone");if(r.sync==="fail"||r.sync==="pending")send()}
+const b=$("qSend");b.disabled=true;b.textContent="Menghantar...";$("qErr").textContent="";
+post("hantar",Object.assign(auth(),{cubaan:Q.cubaan,jawapan:ans})).then(r=>{b.disabled=false;b.textContent="Hantar jawapan";if(!r||!r.ok){$("qErr").textContent=MSG[r&&r.kod]||NET;return}apply(r);Q=null;result()},()=>{b.disabled=false;b.textContent="Hantar jawapan";$("qErr").textContent=NET+" Jawapan anda masih ada di skrin ini."})});
 
+/* ---------- result + certificate ---------- */
+function result(){const K=kz();if(!K.cubaan.length){home();return}const a=K.cubaan[K.cubaan.length-1],n=K.cubaan.length,pass=!!K.lulus;
+$("cScore").textContent=a.markah+"/10";$("scoreBox").classList.toggle("fail",!pass);
+$("rTitle").textContent=pass?"Tahniah, anda lulus!":n<MAKS?"Belum lulus pada cubaan pertama":"Tidak lulus";
+$("rMsg").textContent=pass?"Sijil penyertaan anda sedia untuk dimuat turun. No. rujukan: "+K.ref+".":n<MAKS?"Lulus memerlukan sekurang-kurangnya 8/10. Anda ada satu lagi cubaan dengan set soalan yang baharu. Anda juga boleh menonton semula video terlebih dahulu.":"Markah anda kurang daripada 8/10 pada kedua-dua cubaan. Sijil tidak dapat dikeluarkan. Terima kasih atas penyertaan anda.";
+$("attempts").innerHTML=K.cubaan.map((c,i)=>`<span>Cubaan ${i+1}: ${c.markah}/10</span>`).join("");
+const acts=[];if(!pass&&n<MAKS)acts.push(`<button class="btn" data-a="quiz">Jawab cubaan kedua</button>`);if(!pass)acts.push(`<button class="btn alt" data-a="home">Tonton semula video</button>`);if(pass)acts.push(`<button class="btn alt" data-a="home">Tonton semula video</button>`);
+$("rActs").innerHTML=acts.join("");
+$("review").innerHTML=a.ids.map((id,i)=>{const x=BK[id],c=a.betul[i],u=a.ans[i];return `<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<div class="opt ${j===c?"right":j===u?"wrong":""}">${j===c?"✓":j===u?"✗":"·"} ${esc(o)}</div>`).join("")}</div>`}).join("");
+$("revH").textContent="Semakan jawapan cubaan "+n;
+$("certWrap").classList.toggle("hide",!pass);show("vDone");if(pass)drawCert()}
+$("rActs").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;b.dataset.a==="quiz"?quiz():home()});
+
+const imgP=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+let CERT=null;
+async function drawCert(){const K=kz(),P=S.p;$("certNote").textContent="Menyediakan sijil...";
+try{await Promise.all(["900 80px Cinzel","700 60px Cinzel","900 40px Nunito","800 40px Nunito","700 40px Nunito","600 30px Nunito"].map(f=>document.fonts.load(f)))}catch(e){}
+const [jata,mad]=await Promise.all([imgP("cert/jata.png"),imgP("cert/madani.png")]);
+const W=1654,H=2339,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+const TEAL="#0b5d5e",DEEP="#07393a",GOLD="#c9a24a",GOLD2="#f2d58a",INK="#16323a";
+g.fillStyle="#fffdf8";g.fillRect(0,0,W,H);
+/* soft guilloche lines */
+g.save();g.globalAlpha=.07;g.strokeStyle=TEAL;g.lineWidth=2;for(let k=0;k<26;k++){g.beginPath();for(let x=0;x<=W;x+=12){const y=H*.62+Math.sin(x/170+k*.24)*(90+k*5)+k*10;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.restore();
+/* corner bands: top-right and bottom-left */
+const band=(pts,fill)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.closePath();g.fillStyle=fill;g.fill()};
+const gr=(x0,y0,x1,y1,a,b)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q};
+band([[W-520,0],[W,0],[W,520]],gr(W-520,0,W,520,TEAL,DEEP));
+band([[W-620,0],[W-560,0],[W,560],[W,620]],gr(W-620,0,W,620,GOLD,GOLD2));
+band([[0,H-520],[0,H],[520,H]],gr(0,H-520,520,H,DEEP,TEAL));
+band([[0,H-620],[0,H-560],[560,H],[620,H]],gr(0,H-620,620,H,GOLD2,GOLD));
+/* frame */
+g.strokeStyle=GOLD;g.lineWidth=5;g.strokeRect(70,70,W-140,H-140);g.strokeStyle=TEAL;g.lineWidth=2;g.strokeRect(88,88,W-176,H-176);
+[[70,70],[W-70,70],[70,H-70],[W-70,H-70]].forEach(([x,y])=>{g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=GOLD;g.fillRect(-14,-14,28,28);g.restore()});
+const ctr=(t,y,font,col,max)=>{g.font=font;g.fillStyle=col;g.textAlign="center";g.textBaseline="alphabetic";let s=t;if(max){let f=font;let size=+f.match(/(\d+)px/)[1];while(g.measureText(s).width>max&&size>18){size-=2;g.font=f.replace(/\d+px/,size+"px")}}g.fillText(s,W/2,y)};
+const wrap=(t,y,font,col,max,lh)=>{g.font=font;const ws=t.split(" "),lines=[];let l="";ws.forEach(w=>{const tt=l?l+" "+w:w;if(g.measureText(tt).width>max&&l){lines.push(l);l=w}else l=tt});if(l)lines.push(l);lines.forEach((s,i)=>ctr(s,y+i*lh,font,col));return y+lines.length*lh};
+let y=170;
+if(jata){const w=330,h=w*jata.height/jata.width;g.drawImage(jata,W/2-w/2,y,w,h);y+=h+50}else y+=250;
+ctr("KEMENTERIAN KESIHATAN MALAYSIA",y,"800 30px Nunito",INK);y+=42;
+ctr("PEJABAT KESIHATAN DAERAH BATANG PADANG",y,"700 28px Nunito",TEAL);y+=135;
+ctr("SIJIL PENYERTAAN",y,"900 108px Cinzel",TEAL,W-300);y+=48;
+g.strokeStyle=GOLD;g.lineWidth=4;g.beginPath();g.moveTo(W/2-330,y);g.lineTo(W/2-30,y);g.moveTo(W/2+30,y);g.lineTo(W/2+330,y);g.stroke();
+g.save();g.translate(W/2,y);g.rotate(Math.PI/4);g.fillStyle=GOLD;g.fillRect(-11,-11,22,22);g.restore();y+=95;
+ctr("Dengan ini disahkan bahawa",y,"italic 600 36px Nunito",INK);y+=115;
+ctr(P.nama.toUpperCase(),y,"900 68px Nunito",DEEP,W-320);y+=70;
+ctr(P.jawatan.toUpperCase(),y,"800 38px Nunito",TEAL,W-320);y+=52;
+ctr(P.klinik.toUpperCase(),y,"800 38px Nunito",TEAL,W-320);y+=100;
+ctr("telah mengikuti dan lulus penilaian CME secara atas talian anjuran",y,"600 34px Nunito",INK,W-300);y+=74;
+ctr("Jawatankuasa CME Pejabat Kesihatan Daerah Batang Padang",y,"700 48px Cinzel",DEEP,W-280);y+=80;
+ctr("bertajuk",y,"italic 600 34px Nunito",INK);y+=50;
+/* title panel */
+const px=190,pw=W-380,ph=360;g.fillStyle="rgba(11,93,94,.07)";g.strokeStyle=TEAL;g.lineWidth=3;g.beginPath();g.roundRect(px,y,pw,ph,26);g.fill();g.stroke();
+g.fillStyle=GOLD;g.fillRect(px,y+30,10,ph-60);
+let ty=wrap("Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak",y+95,"900 50px Nunito",DEEP,pw-120,64);
+ctr("5 video pembelajaran dan kuiz penilaian  ·  Markah kuiz: "+K.cubaan[K.lulus-1].markah+"/10",ty+20,"700 30px Nunito",TEAL,pw-100);
+y+=ph+95;
+ctr("pada",y,"italic 600 34px Nunito",INK);y+=78;
+ctr(fmtD(K.tarikh),y,"900 60px Nunito",DEEP);y+=210;
+/* bottom */
+const ts=new Date(K.tarikh);const p2=n=>String(n).padStart(2,"0");
+ctr("NO. RUJUKAN SIJIL: "+K.ref+"  ·  "+p2(ts.getDate())+"/"+p2(ts.getMonth()+1)+"/"+ts.getFullYear()+" "+p2(ts.getHours())+":"+p2(ts.getMinutes()),Math.max(y,H-370),"800 28px Nunito",INK,W-500);
+ctr("Sijil ini dijana secara atas talian. Tandatangan tidak diperlukan.",Math.max(y,H-370)+44,"700 26px Nunito","#4d6b69",W-500);
+if(mad){const w=250,h=w*mad.height/mad.width;g.fillStyle=DEEP;g.beginPath();g.roundRect(110,H-110-h-30,w+40,h+30,18);g.fill();g.drawImage(mad,130,H-110-h-15,w,h)}
+CERT=c;$("certImg").src=c.toDataURL("image/jpeg",.9);$("certNote").textContent="Nama pada sijil: "+P.nama.toUpperCase()+". Jika ejaan salah, hubungi urus setia CME."}
+const fname=()=>"Sijil-CME-PKDBP-GEA-"+S.p.nama.replace(/[^a-z0-9]+/gi,"_").slice(0,40);
+function loadJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
+$("dlPdf").addEventListener("click",()=>{if(!CERT)return;const b=$("dlPdf");b.disabled=true;loadJsPDF().then(()=>{const d=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});d.addImage(CERT.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);d.save(fname()+".pdf");b.disabled=false},()=>{b.disabled=false;$("certNote").textContent="PDF tidak dapat disediakan. Sila guna butang muat turun gambar."})});
+$("dlPng").addEventListener("click",()=>{if(!CERT)return;const a=document.createElement("a");a.download=fname()+".png";a.href=CERT.toDataURL("image/png");a.click()});
+
+/* ---------- boot ---------- */
 fetch("video/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(m){VID=m;pickVoice();if(!$("vHome").classList.contains("hide"))home()}}).catch(()=>{});
 fetch("img/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(m)IMG=m}).catch(()=>{});
 fetch("audio/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;AUD=m;hush();useVoice=false;TOPICS.forEach(T=>T.s.forEach((x,i)=>{const d=+m[T.k+(i+1)];if(d)x.d=Math.max(6,Math.ceil(d+1.5))}));pickVoice();if(!$("vHome").classList.contains("hide"))home()}).catch(()=>{});
-if(!S.nama)show("vReg");else if(S.res)result();else home();
+if(!S.p)show("vIntro");else{route();post("daftar",{mode:"sambung",nama:S.p.nama,telefon:S.p.telefon}).then(r=>{if(r&&r.ok){apply(r);if(!$("vHome").classList.contains("hide"))home();else if(!$("vDone").classList.contains("hide"))result();if(S.unsynced){delete S.unsynced;TOPICS.forEach(T=>{if(S.v[T.k]&&S.v[T.k].pos)sync(T.k)})}}},()=>{})}
 }
 </script>
 </body>
