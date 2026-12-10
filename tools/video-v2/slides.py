@@ -1,5 +1,5 @@
 S={
-"P1":["Tujuan pendidikan kesihatan",["Pencegahan gastroenteritis akut dan disenteri bawah 5 tahun","Berpandukan bahan pendidikan KKM","Langkah pencegahan dan tanda perlu rawatan segera","Mulakan sebelum anak jatuh sakit"],"E1"],
+"P1":["Tujuan pendidikan kesihatan",["Pencegahan gastroenteritis akut dan disenteri bawah 5 tahun","Untuk ibu bapa dan penjaga bayi serta kanak-kanak","Langkah pencegahan dan tanda perlu rawatan segera","Mulakan sebelum anak jatuh sakit"],"E1"],
 "P2":["Pendidikan mengikut peringkat lawatan",["Antenatal: amalan membasuh tangan","Postnatal: susu ibu perahan dan susu formula","Imunisasi: makanan pelengkap dan gejala GEA","Kongsi infografik sebagai rujukan"],"E3"],
 "A1":["Amalan seisi keluarga",["Mula semasa lawatan antenatal","Libatkan semua yang menjaga bayi","Setiap orang tahu bila tangan perlu dibasuh"],"A1"],
 "A2":["Bagaimana kuman berpindah",["Tangan nampak bersih masih boleh bawa kuman","Lampin → tangan → botol atau sudu → mulut bayi","Guna contoh rutin harian penjaga"],"A2"],
