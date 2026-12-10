@@ -120,12 +120,17 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 .certwrap{margin-top:18px;display:grid;gap:14px;justify-items:center}
 .certwrap img{width:min(100%,520px);border-radius:10px;box-shadow:0 10px 28px rgba(0,40,40,.25);background:#fff}
 .attempts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.attempts span{background:var(--bg);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.hero3d{position:relative;height:clamp(200px,30vw,290px);margin:calc(-1*clamp(18px,3vw,30px)) calc(-1*clamp(18px,3vw,30px)) 18px;border-radius:18px 18px 0 0;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#d7f1ec 0%,#9fd9d1 45%,#0f7a78 100%)}
+.hero3d small{position:absolute;right:12px;bottom:8px;font-size:12px;font-weight:800;color:#063a3a;background:rgba(255,255,255,.7);padding:3px 10px;border-radius:99px;pointer-events:none}
+.strip3d{position:relative;height:150px;border-radius:16px;overflow:hidden;margin:6px 0 4px;background:linear-gradient(180deg,#0f7a78,#9fd9d1)}
+.win3d{position:absolute;inset:0;pointer-events:none;opacity:.9}.card.rel{position:relative;overflow:hidden}.card.rel>*:not(.win3d){position:relative}
 </style>
 </head>
 <body>
 <header><b>CME Dalam Talian PKDBP: Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak</b><div class="rail" id="rail"></div></header>
 <main>
 <section id="vIntro" class="card">
+<div class="hero3d" id="hero3d" aria-hidden="true"><small>Ketik kuman untuk membasuhnya</small></div>
 <h1>Selamat datang ke CME dalam talian</h1>
 <p class="lead">CME ini membincangkan pendidikan kesihatan yang boleh diberikan oleh jururawat Kesihatan Ibu dan Anak kepada ibu bapa dan penjaga bagi mencegah gastroenteritis akut dan disenteri dalam kalangan bayi dan kanak-kanak bawah lima tahun, serta tanda bahaya yang memerlukan rawatan segera.</p>
 <div class="facts">
@@ -170,6 +175,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <section id="vHome" class="hide">
 <div class="who"><h1 id="hi">Video CME</h1><button class="link" id="out">Bukan anda? Keluar</button></div>
 <p class="lead" id="homeLead">Pilih mana-mana video untuk ditonton. Kemajuan anda disimpan secara automatik.</p>
+<div class="strip3d" id="home3d" aria-hidden="true"></div>
 <div class="lessons" id="lessons"></div>
 <div class="row"><button class="btn" id="goQuiz" disabled>Jawab kuiz</button><span class="note" id="quizNote">Kuiz dibuka selepas semua video selesai.</span></div>
 </section>
@@ -192,7 +198,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 </section>
 
 <section id="vDone" class="hide">
-<div class="card">
+<div class="card rel"><div class="win3d hide" id="win3d" aria-hidden="true"></div>
 <div class="score" id="scoreBox"><div class="big" id="cScore"></div><div><h2 id="rTitle"></h2><p class="lead" id="rMsg" style="margin:0"></p><div class="attempts" id="attempts"></div></div></div>
 <div class="row" id="rActs"></div>
 <div class="certwrap hide" id="certWrap"><img id="certImg" alt="Pratonton sijil penyertaan"><div class="row" style="margin:0"><button class="btn" id="dlPdf">Muat turun sijil (PDF)</button><button class="btn alt" id="dlPng">Muat turun gambar (PNG)</button></div><p class="note" id="certNote"></p></div>
@@ -200,6 +206,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <h2 style="margin-top:28px" id="revH">Semakan jawapan</h2><div id="review" class="card"></div>
 </section>
 </main>
+<script type="module" src="js/kuman3d.js"></script>
 
 <script>
 {
@@ -264,7 +271,8 @@ const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("
 
 /* ---------- views ---------- */
 const views=["vIntro","vReg","vHome","vPlay","vQuiz","vDone"];
-const show=v=>{views.forEach(x=>$(x).classList.toggle("hide",x!==v));rail(v);window.scrollTo(0,0)};
+const M3={};function m3(id,mode){if(M3[id])return;const go=()=>{if(M3[id]||!window.Kuman3D)return;M3[id]=Kuman3D.mount($(id),mode)||1};if(window.Kuman3D)go();else document.addEventListener("kuman3d-ready",go,{once:true})}
+const show=v=>{views.forEach(x=>$(x).classList.toggle("hide",x!==v));rail(v);window.scrollTo(0,0);if(v==="vIntro")m3("hero3d","hero");if(v==="vHome")m3("home3d","germs")};
 const vr=i=>(S.v&&S.v[TOPICS[i].k])||{};
 const done=i=>!!vr(i).selesai;
 const allDone=()=>TOPICS.every((_,i)=>done(i));
@@ -400,7 +408,7 @@ const acts=[];if(!pass&&n<MAKS)acts.push(`<button class="btn" data-a="quiz">Jawa
 $("rActs").innerHTML=acts.join("");
 $("review").innerHTML=a.ids.map((id,i)=>{const x=BK[id],c=a.betul[i],u=a.ans[i];return `<div class="q"><h3>${i+1}. ${esc(x.q)}</h3>${x.o.map((o,j)=>`<div class="opt ${j===c?"right":j===u?"wrong":""}">${j===c?"✓":j===u?"✗":"·"} ${esc(o)}</div>`).join("")}</div>`}).join("");
 $("revH").textContent="Semakan jawapan cubaan "+n;
-$("certWrap").classList.toggle("hide",!pass);show("vDone");if(pass)drawCert()}
+$("certWrap").classList.toggle("hide",!pass);$("win3d").classList.toggle("hide",!pass);show("vDone");if(pass)m3("win3d","win");if(pass)drawCert()}
 $("rActs").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;b.dataset.a==="quiz"?quiz():home()});
 
 const imgP=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -437,21 +445,21 @@ ctr(P.nama.toUpperCase(),y,"900 68px Nunito",DEEP,W-320);y+=70;
 ctr(P.jawatan.toUpperCase(),y,"800 38px Nunito",TEAL,W-320);y+=52;
 ctr(P.klinik.toUpperCase(),y,"800 38px Nunito",TEAL,W-320);y+=100;
 ctr("telah mengikuti dan lulus penilaian CME secara atas talian anjuran",y,"600 34px Nunito",INK,W-300);y+=74;
-ctr("Jawatankuasa CME Pejabat Kesihatan Daerah Batang Padang",y,"700 48px Cinzel",DEEP,W-280);y+=80;
+ctr("Unit Kawalan Penyakit Berjangkit",y,"700 50px Cinzel",DEEP,W-280);y+=62;ctr("Pejabat Kesihatan Daerah Batang Padang",y,"700 40px Cinzel",DEEP,W-280);y+=72;
 ctr("bertajuk",y,"italic 600 34px Nunito",INK);y+=50;
 /* title panel */
 const px=190,pw=W-380,ph=360;g.fillStyle="rgba(11,93,94,.07)";g.strokeStyle=TEAL;g.lineWidth=3;g.beginPath();g.roundRect(px,y,pw,ph,26);g.fill();g.stroke();
 g.fillStyle=GOLD;g.fillRect(px,y+30,10,ph-60);
 let ty=wrap("Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak",y+95,"900 50px Nunito",DEEP,pw-120,64);
 ctr("5 video pembelajaran dan kuiz penilaian  ·  Markah kuiz: "+K.cubaan[K.lulus-1].markah+"/10",ty+20,"700 30px Nunito",TEAL,pw-100);
-y+=ph+95;
+y+=ph+85;
 ctr("pada",y,"italic 600 34px Nunito",INK);y+=78;
 ctr(fmtD(K.tarikh),y,"900 60px Nunito",DEEP);y+=210;
 /* bottom */
 const ts=new Date(K.tarikh);const p2=n=>String(n).padStart(2,"0");
-ctr("NO. RUJUKAN SIJIL: "+K.ref+"  ·  "+p2(ts.getDate())+"/"+p2(ts.getMonth()+1)+"/"+ts.getFullYear()+" "+p2(ts.getHours())+":"+p2(ts.getMinutes()),Math.max(y,H-370),"800 28px Nunito",INK,W-500);
-ctr("Sijil ini dijana secara atas talian. Tandatangan tidak diperlukan.",Math.max(y,H-370)+44,"700 26px Nunito","#4d6b69",W-500);
-if(mad){const w=250,h=w*mad.height/mad.width;g.fillStyle=DEEP;g.beginPath();g.roundRect(110,H-110-h-30,w+40,h+30,18);g.fill();g.drawImage(mad,130,H-110-h-15,w,h)}
+ctr("NO. RUJUKAN SIJIL: "+K.ref+"  ·  "+p2(ts.getDate())+"/"+p2(ts.getMonth()+1)+"/"+ts.getFullYear()+" "+p2(ts.getHours())+":"+p2(ts.getMinutes()),H-310,"800 28px Nunito",INK,W-500);
+ctr("Sijil ini dijana secara atas talian. Tandatangan tidak diperlukan.",H-268,"700 26px Nunito","#4d6b69",W-500);
+if(mad){const w=210,h=w*mad.height/mad.width;g.fillStyle=DEEP;g.beginPath();g.roundRect(110,H-110-h-30,w+40,h+30,18);g.fill();g.drawImage(mad,130,H-110-h-15,w,h)}
 CERT=c;$("certImg").src=c.toDataURL("image/jpeg",.9);$("certNote").textContent="Nama pada sijil: "+P.nama.toUpperCase()+". Jika ejaan salah, hubungi urus setia CME."}
 const fname=()=>"Sijil-CME-PKDBP-GEA-"+S.p.nama.replace(/[^a-z0-9]+/gi,"_").slice(0,40);
 function loadJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
