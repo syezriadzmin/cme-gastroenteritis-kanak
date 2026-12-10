@@ -12,7 +12,7 @@ function base(canvas) {
   renderer.setPixelRatio(1); renderer.setSize(canvas.width, canvas.height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(32, canvas.width / canvas.height, 0.1, 100); cam.position.set(0, 0.2, 10);
+  const cam = new THREE.PerspectiveCamera(32, canvas.width / canvas.height, 0.1, 100); cam.position.set(0, 0.3, 12);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x0b5d5e, 1.7));
   const key = new THREE.DirectionalLight(0xfff2dd, 2.6); key.position.set(4, 6, 7); scene.add(key);
   const rim = new THREE.DirectionalLight(0x7fd3e6, 1.6); rim.position.set(-6, 2, -4); scene.add(rim);
@@ -49,6 +49,16 @@ function wobble(g, t, i) {
 // points on palm/fingers (hand local space)
 const HANDPTS = [[-0.3, 0.2, 0.32], [0.35, -0.2, 0.32], [-0.2, 1.35, 0.25], [0.18, 1.5, 0.25], [0.55, 1.2, 0.22], [0.1, -0.45, 0.32], [-0.6, 1.1, 0.22]];
 
+function makeBottle() {
+    const b = new THREE.Group();
+    const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.1, transmission: 0.6, thickness: 0.3, transparent: true, opacity: 0.85 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.5, 32), glass); b.add(body);
+    const milk = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.4 })); milk.position.y = -0.28; b.add(milk);
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.25, 32), new THREE.MeshStandardMaterial({ color: COL.sun, roughness: 0.4 })); ring.position.y = 0.85; b.add(ring);
+    const teat = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), new THREE.MeshStandardMaterial({ color: 0xf3c38f, roughness: 0.5 })); teat.scale.y = 1.5; teat.position.y = 1.2; b.add(teat);
+    return b;
+}
+
 const KINDS = {
   // P1: tangan, buih dan kuman berlegar
   intro(S, D) {
@@ -57,7 +67,7 @@ const KINDS = {
     return t => {
       const k = ease(t / 1.2);
       hand.position.set(0, -0.4 - (1 - k) * 3, 0); hand.rotation.y = Math.sin(t * 0.55) * 0.6; hand.rotation.z = Math.sin(t * 0.4) * 0.06;
-      gs.forEach((g, i) => { const a = i / gs.length * Math.PI * 2 + t * 0.35; g.position.set(Math.cos(a) * 2.6, Math.sin(a * 1.3) * 1.2 + 0.4, Math.sin(a) * 1.2); g.scale.setScalar(ease((t - 0.4 - i * 0.15) / 0.6)); wobble(g, t, i); });
+      gs.forEach((g, i) => { const a = i / gs.length * Math.PI * 2 + t * 0.35; g.position.set(Math.cos(a) * 2.0, Math.sin(a * 1.3) * 1.2 + 0.4, Math.sin(a) * 1.2); g.scale.setScalar(ease((t - 0.4 - i * 0.15) / 0.6)); wobble(g, t, i); });
       bub(t, 1, k);
     };
   },
@@ -112,22 +122,33 @@ const KINDS = {
       S.cam.position.z = 8 + Math.min(4, Math.max(0, gen) * 0.8);
     };
   },
+
+  // B2 / C2: kuman hinggap pada botol dan puting
+  bottle(S, D) {
+    const bottle = makeBottle(); bottle.scale.setScalar(1.5); bottle.position.y = -0.5; S.scene.add(bottle);
+    const gs = germSet(S.scene, 6, 0.22), tmp = new THREE.Vector3();
+    const PTS = [[0, 1.25, 0.25], [0.3, 0.9, 0.38], [-0.4, 0.2, 0.36], [0.42, -0.3, 0.3], [-0.3, -0.6, 0.38], [0.1, 0.4, 0.46]];
+    return t => {
+      bottle.rotation.y = Math.sin(t * 0.5) * 0.5; bottle.updateMatrixWorld();
+      gs.forEach((g, i) => {
+        const p0 = new THREE.Vector3((i % 2 ? 1 : -1) * (3 + hash(i) * 0.8), -1.5 + hash(i + 2) * 3.5, 0.6);
+        const p1 = tmp.set(...PTS[i]).applyMatrix4(bottle.matrixWorld);
+        const s = 1 + i * (D - 4) / gs.length / 1.5, k = ease((t - s) / 1.2);
+        g.position.lerpVectors(p0, p1, k); g.position.y += Math.sin(k * Math.PI) * 0.9; wobble(g, t, i);
+      });
+    };
+  },
   // E6: kuman berpindah antara botol, mainan dan sudu
   spread(S, D) {
     const objs = [];
-    const bottle = new THREE.Group();
-    const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.1, transmission: 0.6, thickness: 0.3, transparent: true, opacity: 0.85 });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.5, 32), glass); bottle.add(body);
-    const milk = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.4 })); milk.position.y = -0.28; bottle.add(milk);
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.25, 32), new THREE.MeshStandardMaterial({ color: COL.sun, roughness: 0.4 })); ring.position.y = 0.85; bottle.add(ring);
-    const teat = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), new THREE.MeshStandardMaterial({ color: 0xf3c38f, roughness: 0.5 })); teat.scale.y = 1.5; teat.position.y = 1.2; bottle.add(teat);
+    const bottle = makeBottle();
     const toy = new THREE.Group();
     [0xe8553f, 0xffc93c, 0x3fa7d6].forEach((c, i) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 24, i * 2.094, 2.094), new THREE.MeshStandardMaterial({ color: c, roughness: 0.35 })); toy.add(s); });
     const spoon = new THREE.Group(); const steel = new THREE.MeshStandardMaterial({ color: 0xdfe6ea, metalness: 0.8, roughness: 0.3 });
     const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.38, 24, 16), steel); bowl.scale.set(1, 0.35, 1.3); spoon.add(bowl);
     const handle = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 1.3, 4, 12), steel); handle.rotation.x = Math.PI / 2; handle.position.z = -1; spoon.add(handle); spoon.rotation.set(0.6, 0.6, 0);
     const hand = makeHand(); hand.scale.setScalar(0.75);
-    [[bottle, -2.2, 0.9], [toy, 2.2, 1.0], [spoon, 1.8, -1.6], [hand, -1.9, -1.5]].forEach(([o, x, y]) => { o.position.set(x, y, 0); S.scene.add(o); objs.push(o); });
+    [[bottle, -1.6, 1.0], [toy, 1.6, 1.1], [spoon, 1.5, -1.5], [hand, -1.5, -1.5]].forEach(([o, x, y]) => { o.position.set(x, y, 0); S.scene.add(o); objs.push(o); });
     const gs = germSet(S.scene, 5, 0.2);
     const hop = 1.6;
     return t => {
