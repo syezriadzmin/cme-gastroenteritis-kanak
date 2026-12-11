@@ -113,6 +113,9 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 .facts b{display:block;font-size:13px;color:var(--teal2);text-transform:uppercase;letter-spacing:.04em}
 .facts span{font-size:22px;font-weight:900;line-height:1.2}
 .facts p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.terms li{position:relative}.tip{position:static;border-bottom:2px dotted var(--teal2);cursor:help;font-weight:800}
+.tip::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);background:#0b3b3c;color:#fff;font-size:13px;font-weight:700;line-height:1.35;padding:7px 11px;border-radius:9px;width:max-content;max-width:100%;opacity:0;transform:translateY(4px);transition:.15s;pointer-events:none;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.tip:hover::after,.tip:focus::after{opacity:1;transform:none}
 .terms{margin:8px 0 0;padding-left:22px}.terms li{margin:6px 0}
 .agree{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--sun) 18%,var(--card));border:1.5px solid var(--sun);border-radius:14px;padding:14px 16px;margin-top:20px;font-weight:700;cursor:pointer}
 .agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal2)}
@@ -145,25 +148,24 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <main>
 <section id="vIntro" class="card">
 <div class="hero3d" id="hero3d" aria-hidden="true"><small>Ketik kuman untuk membasuhnya</small></div>
-<h1>Selamat datang ke CME dalam talian</h1>
-<p class="lead">CME ini membincangkan pendidikan kesihatan yang boleh diberikan oleh jururawat Kesihatan Ibu dan Anak kepada ibu bapa dan penjaga bagi mencegah gastroenteritis akut dan disenteri dalam kalangan bayi dan kanak-kanak bawah lima tahun, serta tanda bahaya yang memerlukan rawatan segera.</p>
+<h1>CME online Unit CDC, PKD Batang Padang</h1>
 <div class="facts">
 <div><b>Anggaran masa</b><span>±30 minit</span><p>Video kira-kira 18 minit, kuiz kira-kira 10 minit.</p></div>
 <div><b>Komponen 1</b><span>5 video</span><p>A Basuh tangan · B Susu ibu dan susu perahan · C Susu formula · D Makanan bayi · E Gastroenteritis akut dan disenteri.</p></div>
 <div><b>Komponen 2</b><span>Kuiz 10 soalan</span><p>Dibuka selepas kelima-lima video ditonton hingga tamat.</p></div>
 <div><b>Sijil</b><span>Lulus 8/10</span><p>Hanya peserta yang menjawab sekurang-kurangnya 8 daripada 10 soalan dengan betul akan menerima sijil.</p></div>
 </div>
-<h2>Syarat penyertaan</h2>
+<h2>Pemberitahuan</h2>
 <ol class="terms">
-<li>Setiap peserta hanya boleh mendaftar dan menyertai CME ini <b>sekali sahaja</b>. Rekod anda dikenal pasti melalui nombor telefon.</li>
-<li>Gunakan nama penuh <b>seperti dalam kad pengenalan</b>. Nama ini akan dicetak pada sijil.</li>
-<li>Video boleh ditonton mengikut turutan pilihan anda, tetapi tidak boleh dipercepat atau dilangkau. Video berhenti sendiri jika anda menukar tab.</li>
+<li>Tulis <span class="tip" tabindex="0" data-tip="Untuk cetakan nama pada sijil">nama penuh</span>.</li>
+<li>Masukkan <span class="tip" tabindex="0" data-tip="P&amp;C, untuk dokumentasi pihak penganjur sahaja">nombor telefon</span>.</li>
+<li>Video boleh ditonton mengikut turutan pilihan anda, tetapi tidak boleh dipercepat atau dilangkau. Anda <b>MESTI</b> menonton hingga habis semua video. Video akan berhenti sendiri jika anda menukar tab.</li>
 <li>Jika anda keluar sebelum selesai, masukkan nama dan nombor telefon yang sama untuk menyambung dari tempat anda berhenti.</li>
 <li>Selepas semua video selesai, anda boleh menonton semula mana-mana video sebelum menjawab kuiz.</li>
 <li>Kuiz boleh dijawab <b>maksimum dua kali</b>. Jika markah kurang daripada 8/10 pada cubaan pertama, cubaan kedua menggunakan set soalan yang baharu.</li>
 <li>Sijil boleh dimuat turun sebaik sahaja anda lulus.</li>
 </ol>
-<label class="agree"><input type="checkbox" id="setuju"> Saya telah membaca dan bersetuju dengan syarat penyertaan CME ini.</label>
+<label class="agree"><input type="checkbox" id="setuju"> Saya faham dan bersetuju untuk menyertai CME ini.</label>
 <div class="row"><button class="btn" id="goReg" disabled>Teruskan</button></div>
 </section>
 
@@ -177,9 +179,8 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <label for="telefon">Nombor telefon bimbit (wajib)</label><input type="tel" id="telefon" name="tel" required maxlength="16" inputmode="tel" placeholder="Contoh: 0123456789">
 <p class="hint">Digunakan untuk mengenal pasti rekod anda dan menyambung semula CME ini.</p>
 <div id="newOnly">
-<label for="jawatan">Jawatan dan gred</label><input type="text" id="jawatan" name="organization-title" maxlength="80" list="jwList" placeholder="Contoh: Jururawat U29">
-<datalist id="jwList"><option>Jururawat U29</option><option>Jururawat U32</option><option>Jururawat U36</option><option>Jururawat Masyarakat U19</option><option>Jururawat Masyarakat U22</option><option>Ketua Jururawat U40</option><option>Penyelia Jururawat U36</option></datalist>
-<label for="klinik">Klinik Kesihatan</label><select id="klinik" name="organization" required><option value="" disabled selected>Pilih klinik anda</option><option>Klinik Kesihatan Tapah</option><option>Klinik Kesihatan Bidor</option><option>Klinik Kesihatan Batu 17</option><option>Klinik Kesihatan Tapah Road</option><option>Klinik Kesihatan Temoh</option><option>Klinik Kesihatan Felda Besout</option><option>Klinik Kesihatan Sungkai</option><option>Klinik Kesihatan Trolak Selatan</option></select>
+<label for="jawatan">Jawatan dan gred</label><input type="text" id="jawatan" name="organization-title" maxlength="80" placeholder="Contoh: Jururawat U29">
+<label for="klinik">Fasiliti Kesihatan</label><select id="klinik" name="organization" required><option value="" disabled selected>Pilih fasiliti anda</option><option value="Pejabat Kesihatan Daerah Batang Padang">PKD Batang Padang</option><option>Klinik Kesihatan Tapah</option><option>Klinik Kesihatan Bidor</option><option>Klinik Kesihatan Batu 17</option><option>Klinik Kesihatan Tapah Road</option><option>Klinik Kesihatan Temoh</option><option>Klinik Kesihatan Felda Besout</option><option>Klinik Kesihatan Sungkai</option><option>Klinik Kesihatan Trolak Selatan</option></select>
 </div>
 <div class="err" id="regErr" role="alert"></div>
 <div class="row"><button class="btn" type="submit" id="regBtn">Daftar dan mula</button><button type="button" class="btn alt" id="regBack">Kembali</button></div>
@@ -276,7 +277,7 @@ const LULUS=8,MAKS=2;
 function post(action,data,keep){const p=fetch(SCRIPT_URL,{method:"POST",keepalive:!!keep,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data})}).then(r=>r.json());
 return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),25000))])}
 const auth=()=>({telefon:S.p.telefon,token:S.p.token});
-const MSG={TEL:"Nombor telefon tidak sah. Contoh: 0123456789.",NAMA:"Sila isi nama penuh seperti dalam kad pengenalan.",LENGKAP:"Sila isi jawatan dan pilih klinik.",
+const MSG={TEL:"Nombor telefon tidak sah. Contoh: 0123456789.",NAMA:"Sila isi nama penuh seperti dalam kad pengenalan.",LENGKAP:"Sila isi jawatan dan pilih fasiliti kesihatan.",
 TIDAK_SEPADAN:"Nombor telefon ini telah didaftarkan dengan nama lain. Sila semak ejaan nama anda (seperti semasa mendaftar).",TIADA:"Tiada rekod untuk nombor telefon ini. Jika anda belum pernah mendaftar, pilih \"Peserta baharu\".",
 AUTH:"Sesi anda tidak sah. Sila log masuk semula.",VIDEO:"Sila selesaikan kelima-lima video dahulu.",HABIS:"Anda telah menggunakan kedua-dua cubaan kuiz.",LULUS:"Anda telah lulus kuiz ini."};
 const NET="Tidak dapat menghubungi pelayan. Semak sambungan internet dan cuba lagi.";

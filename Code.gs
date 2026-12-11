@@ -76,7 +76,7 @@ function ringkasan_() {
     ['Mengikut klinik', '']
   ];
   sh.getRange(1, 1, rows.length, 2).setValues(rows);
-  var kl = ['Klinik Kesihatan Tapah', 'Klinik Kesihatan Bidor', 'Klinik Kesihatan Batu 17', 'Klinik Kesihatan Tapah Road',
+  var kl = ['Pejabat Kesihatan Daerah Batang Padang', 'Klinik Kesihatan Tapah', 'Klinik Kesihatan Bidor', 'Klinik Kesihatan Batu 17', 'Klinik Kesihatan Tapah Road',
     'Klinik Kesihatan Temoh', 'Klinik Kesihatan Felda Besout', 'Klinik Kesihatan Sungkai', 'Klinik Kesihatan Trolak Selatan'];
   var head = [['Klinik', 'Berdaftar', 'Lulus cubaan 1', 'Lulus cubaan 2', 'Tidak lulus', 'Belum selesai']];
   var t = kl.map(function (k, i) {
