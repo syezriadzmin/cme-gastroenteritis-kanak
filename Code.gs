@@ -111,7 +111,7 @@ function admin_(d) {
   var want = PropertiesService.getScriptProperties().getProperty('ADMIN_HASH');
   var got = hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(d.u || '').trim() + '|' + String(d.p || ''), Utilities.Charset.UTF_8));
   if (!want || got !== want) { Utilities.sleep(1500); return { ok: false, kod: 'SALAH' }; }
-  return { ok: true, admin: hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, secret_() + '|admin')).slice(0, 24) };
+  return { ok: true, admin: hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, secret_() + '|admin')).slice(0, 24), key: ANSWER_KEY };
 }
 
 function nameKey_(n) { return String(n || '').toLowerCase().replace(/\b(binti|bin|bt|b|a\/l|a\/p|al|ap)\b\.?/g, ' ').replace(/[^a-z0-9]/g, ''); }

@@ -288,11 +288,22 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="cme-pkdbp-gea-v3",AGREE="cme-pkdbp-setuju";
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isAdm=()=>!!(S.p&&S.p.admin);
+const save=()=>{if(isAdm())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyroxudaqJXqD6OBtIwK49MSOytcyzglmPnhiSJ6BOyAmwAJbTeBhFhKL5vmnXSHV8/exec";
 const LULUS=8,MAKS=2;
-function post(action,data,keep){const p=fetch(SCRIPT_URL,{method:"POST",keepalive:!!keep,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data})}).then(r=>r.json());
+let post=function(action,data,keep){const p=fetch(SCRIPT_URL,{method:"POST",keepalive:!!keep,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data})}).then(r=>r.json());
 return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),25000))])}
+const postNet=post;post=function(action,data,keep){if(isAdm()&&action!=="admin")return Promise.resolve(admLocal(action,data));return postNet(action,data,keep)};
+function admLocal(action,d){const K=kz(),KEYS=JSON.parse(sessionStorage.getItem("cme-pkdbp-admkey")||"{}");
+if(action==="kemajuan")return{ok:true,v:S.v};
+if(action==="kuiz"){if(K.aktifAdm)return{ok:true,cubaan:K.cubaan.length+1,ids:K.aktifAdm};const used={};K.cubaan.forEach(q=>q.ids.forEach(i=>used[i]=1));let ids=[];
+"ABCDE".split("").forEach(t=>{const pool=Object.keys(BK).filter(i=>i[0]===t).sort(()=>Math.random()-.5);ids=ids.concat(pool.filter(i=>!used[i]).concat(pool.filter(i=>used[i])).slice(0,2))});
+K.aktifAdm=ids.sort(()=>Math.random()-.5);return{ok:true,cubaan:K.cubaan.length+1,ids:K.aktifAdm}}
+if(action==="hantar"){const ids=K.aktifAdm||[];const betul=ids.map(i=>KEYS[i]);const markah=d.jawapan.filter((a,i)=>a===betul[i]).length,masa=new Date().toISOString();
+K.cubaan.push({ids,ans:d.jawapan,markah,masa,betul});K.aktifAdm=null;if(markah>=LULUS&&!K.lulus){K.lulus=K.cubaan.length;K.tarikh=masa;K.ref="PRATONTON-ADMIN"}
+return{ok:true,peserta:S.p,v:S.v,kz:{cubaan:K.cubaan,lulus:K.lulus,ref:K.ref||"",tarikh:K.tarikh||""}}}
+return{ok:false}}
 const auth=()=>({telefon:S.p.telefon,token:S.p.token});
 const MSG={TEL:"Nombor telefon tidak sah. Contoh: 0123456789.",NAMA:"Sila isi nama penuh seperti dalam kad pengenalan.",LENGKAP:"Sila isi jawatan dan pilih fasiliti kesihatan.",
 TIDAK_SEPADAN:"Nombor telefon ini telah didaftarkan dengan nama lain. Sila semak ejaan nama anda (seperti semasa mendaftar).",TIADA:"Tiada rekod untuk nombor telefon ini. Jika anda belum pernah mendaftar, pilih \"Peserta baharu\".",
@@ -336,11 +347,11 @@ function alertNote(m){$("homeLead").textContent=m}
 function apply(r){S.p=r.peserta;S.v=S.v||{};const sv=r.v||{};TOPICS.forEach(T=>{const a=S.v[T.k]||{},b=sv[T.k]||{};S.v[T.k]={pos:Math.max(+a.pos||0,+b.pos||0),saat:Math.max(+a.saat||0,+b.saat||0),selesai:a.selesai||b.selesai||""}});
 const K=r.kz||{};S.kz={cubaan:K.cubaan||[],lulus:K.lulus||0,ref:K.ref||"",tarikh:K.tarikh||"",aktif:(S.kz&&S.kz.aktif)||null};save()}
 function route(){const K=kz();if(K.lulus||K.cubaan.length)result();else home()}
-$("out").addEventListener("click",()=>{S={};save();$("fReg").reset();show("vIntro")});
+$("out").addEventListener("click",()=>{if(isAdm()){$("admBtn").click();return}S={};save();$("fReg").reset();show("vIntro")});
 
 /* ---------- home ---------- */
 function home(){if(!S.p){show("vIntro");return}
-$("hi").textContent="Hai, "+S.p.nama;const free=allDone(),K=kz();
+$("hi").textContent=isAdm()?"Mod admin":"Hai, "+S.p.nama;$("out").textContent=isAdm()?"Keluar mod admin":"Bukan anda? Keluar";if(isAdm())$("homeLead").textContent="Pratonton: semua video dan kuiz boleh dibuka terus, butang Langkau ada pada pemain video. Tiada rekod disimpan dalam Sheet.";const free=allDone()||isAdm(),K=kz();
 $("lessons").innerHTML=TOPICS.map((T,i)=>{const r=vr(i),d=!!r.selesai,tot=tDur(T),part=!d&&r.pos>3,lock=d&&!free;
 const st=d?(free?"Selesai. Boleh ditonton semula.":"Selesai ditonton. Boleh ditonton semula selepas semua video selesai."):part?"Ditonton "+fmt(r.pos)+" daripada "+fmt(tot):"Belum ditonton";
 const lab=d?(free?"Tonton semula":"Selesai"):part?"Sambung":"Mula";
@@ -358,7 +369,7 @@ let lastSync=0,lastLocal=0;
 function setPos(pos,force){if(cur<0)return;const k=TOPICS[cur].k,r=S.v[k]||(S.v[k]={});if(!r.selesai)r.pos=Math.max(+r.pos||0,pos);const now=Date.now();
 if(force||now-lastLocal>4000){lastLocal=now;save()}
 if(force||now-lastSync>30000){lastSync=now;sync(k,!!force)}}
-function sync(k,keep){if(!S.p)return;const r=S.v[k]||{};post("kemajuan",Object.assign(auth(),{k,pos:Math.round(+r.pos||0),saat:Math.round(+r.saat||0),selesai:!!r.selesai}),keep).then(j=>{if(j&&!j.ok&&j.kod==="AUTH"){S={};save();show("vIntro")}},()=>{S.unsynced=1;save()})}
+function sync(k,keep){if(!S.p||isAdm())return;const r=S.v[k]||{};post("kemajuan",Object.assign(auth(),{k,pos:Math.round(+r.pos||0),saat:Math.round(+r.saat||0),selesai:!!r.selesai}),keep).then(j=>{if(j&&!j.ok&&j.kod==="AUTH"){S={};save();show("vIntro")}},()=>{S.unsynced=1;save()})}
 
 /* ---------- player ---------- */
 let cur=-1,si=0,st=0,playing=false,raf=0,last=0,voice=null,useVoice=false,speaking=0,free=false;
@@ -368,7 +379,7 @@ if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice
 function speak(text){if(AUD){const id=TOPICS[cur].k+(si+1);if(au)au.pause();au=null;speaking=0;if(!AUD[id])return;au=new Audio("audio/"+id+".mp3");au.muted=aMuted;speaking=1;au.onended=au.onerror=()=>{speaking=0};au.play().catch(()=>{speaking=0});return}if(!useVoice||!voice)return;speechSynthesis.cancel();speaking=0;text.split(/(?<=[.;])\s+/).flatMap(chunk).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.voice=voice;u.lang=voice.lang;u.rate=.95;speaking++;u.onend=u.onerror=()=>{speaking=Math.max(0,speaking-1)};speechSynthesis.speak(u)})}
 function hush(){if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();speaking=0}
 const vm=()=>!!(VID&&cur>=0&&VID[TOPICS[cur].k]),V=$("vid");
-function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;playing=false;const r=vr(i);free=allDone();maxT=free?1e9:(+r.pos||0);startAt=free?0:(+r.pos||0);
+function open(i){delete $("ovB").dataset.next;cur=i;si=0;st=0;playing=false;const r=vr(i);free=allDone()||isAdm();maxT=free?1e9:(+r.pos||0);startAt=free?0:(+r.pos||0);
 $("bar").classList.toggle("free",free&&vm());$("playNote").textContent=free?"Mod tonton semula: anda boleh klik pada bar kemajuan untuk ke bahagian lain.":"Jika anda keluar, video akan disambung dari tempat anda berhenti.";
 $("stage").classList.toggle("vmode",vm());
 if(vm()){V.src="video/Topik-"+TOPICS[i].k+".mp4";V.muted=aMuted;const go=()=>{try{V.currentTime=Math.min(startAt,(V.duration||1e9)-1)}catch(e){}vbar()};if(V.readyState>=1)go();else V.addEventListener("loadedmetadata",go,{once:true});vbar()}
@@ -419,16 +430,18 @@ $("back").addEventListener("click",()=>{if(fsOn()){ST.classList.remove("fs");if(
 
 /* admin */
 const ADM_KEY="cme-pkdbp-admin";let ADM=sessionStorage.getItem(ADM_KEY)||"";
-function admUI(){$("admBtn").textContent=ADM?"Admin aktif · Log keluar":"Log masuk admin";$("skip").classList.toggle("hide",!ADM||free||cur<0)}
-$("admBtn").addEventListener("click",()=>{if(ADM){ADM="";sessionStorage.removeItem(ADM_KEY);admUI();return}$("admErr").textContent="";$("admModal").classList.remove("hide");setTimeout(()=>$("admU").focus(),30)});
+function admUI(){$("admBtn").textContent=ADM?"Admin aktif · Log keluar":"Log masuk admin";$("skip").classList.toggle("hide",!ADM||cur<0)}
+function admEnter(){S={p:{nama:"PRATONTON ADMIN",jawatan:"Pentadbir",klinik:"Unit CDC, PKD Batang Padang",telefon:"",token:"",admin:true},v:{},kz:{cubaan:[],lulus:0}};home()}
+function admExit(){try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}if(typeof playing!=="undefined"&&playing&&typeof pause==="function")pause();if(S.p)route();else show("vIntro")}
+$("admBtn").addEventListener("click",()=>{if(ADM){ADM="";sessionStorage.removeItem(ADM_KEY);sessionStorage.removeItem("cme-pkdbp-admkey");admUI();admExit();return}$("admErr").textContent="";$("admModal").classList.remove("hide");setTimeout(()=>$("admU").focus(),30)});
 $("admX").addEventListener("click",()=>{$("admModal").classList.add("hide");$("admP").value=""});
 $("admModal").addEventListener("click",e=>{if(e.target.id==="admModal")$("admX").click()});
 $("admForm").addEventListener("submit",e=>{e.preventDefault();const u=$("admU").value.trim(),pw=$("admP").value;if(!u||!pw){$("admErr").textContent="Sila isi nama pengguna dan kata laluan.";return}
 const b=$("admGo");b.disabled=true;b.textContent="Menyemak…";post("admin",{u,p:pw}).then(r=>{b.disabled=false;b.textContent="Log masuk";$("admP").value="";
 if(!r||!r.ok){$("admErr").textContent=r&&r.kod==="SALAH"?"Nama pengguna atau kata laluan salah.":NET;return}
-ADM=r.admin;sessionStorage.setItem(ADM_KEY,ADM);$("admModal").classList.add("hide");admUI()})});
-$("skip").addEventListener("click",()=>{if(!ADM||cur<0||free)return;if(vm()){maxT=V.duration||maxT}finish()});
-new MutationObserver(admUI).observe($("vPlay"),{attributes:true,attributeFilter:["class"]});admUI();
+ADM=r.admin;sessionStorage.setItem(ADM_KEY,ADM);sessionStorage.setItem("cme-pkdbp-admkey",JSON.stringify(r.key||{}));$("admModal").classList.add("hide");admUI();admEnter()})});
+$("skip").addEventListener("click",()=>{if(!ADM||cur<0)return;if(vm()){maxT=V.duration||maxT}finish()});
+new MutationObserver(admUI).observe($("vPlay"),{attributes:true,attributeFilter:["class"]});admUI();if(ADM)setTimeout(admEnter,0);
 /* muat skrin + skrin penuh */
 const ST=$("stage");
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement||ST.classList.contains("fs"))}
@@ -447,7 +460,7 @@ new MutationObserver(fit).observe(ST,{attributes:true,attributeFilter:["class"]}
 
 /* ---------- quiz ---------- */
 let Q=null;
-function quiz(){const K=kz();if(!allDone()){home();return}if(K.lulus||K.cubaan.length>=MAKS){result();return}
+function quiz(){const K=kz();if(!allDone()&&!isAdm()){home();return}if(!isAdm()&&(K.lulus||K.cubaan.length>=MAKS)){result();return}if(isAdm()&&K.cubaan.length>=MAKS){K.cubaan=[];K.lulus=0;K.ref=""}
 const b=$("goQuiz");b.disabled=true;const lbl=b.textContent;b.textContent="Menyediakan soalan...";
 post("kuiz",auth()).then(r=>{b.textContent=lbl;b.disabled=false;if(!r||!r.ok){$("quizNote").textContent=MSG[r&&r.kod]||NET;return}
 Q={cubaan:r.cubaan,ids:r.ids};$("qTitle").textContent="Kuiz 10 soalan · Cubaan "+(r.cubaan===1?"pertama":"kedua");
