@@ -522,10 +522,9 @@ ctr("telah mengikuti CME secara atas talian anjuran",y,"600 34px Nunito",INK,W-3
 ctr("Unit Kawalan Penyakit Berjangkit",y,"700 50px Cinzel",DEEP,W-280);y+=62;ctr("Pejabat Kesihatan Daerah Batang Padang",y,"700 40px Cinzel",DEEP,W-280);y+=72;
 ctr("bertajuk",y,"italic 600 34px Nunito",INK);y+=50;
 /* title panel */
-const px=190,pw=W-380,ph=360;g.fillStyle="rgba(11,93,94,.07)";g.strokeStyle=TEAL;g.lineWidth=3;g.beginPath();g.roundRect(px,y,pw,ph,26);g.fill();g.stroke();
+const px=190,pw=W-380,TT="Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak";g.font="900 50px Nunito";let nl=1,cl="";TT.split(" ").forEach(w=>{const t2=cl?cl+" "+w:w;if(g.measureText(t2).width>pw-120&&cl){nl++;cl=w}else cl=t2});const ph=95+(nl-1)*64+75;g.fillStyle="rgba(11,93,94,.07)";g.strokeStyle=TEAL;g.lineWidth=3;g.beginPath();g.roundRect(px,y,pw,ph,26);g.fill();g.stroke();
 g.fillStyle=GOLD;g.fillRect(px,y+30,10,ph-60);
-let ty=wrap("Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak",y+95,"900 50px Nunito",DEEP,pw-120,64);
-ctr("5 video pembelajaran dan kuiz penilaian  ·  Markah kuiz: "+K.cubaan[K.lulus-1].markah+"/10",ty+20,"700 30px Nunito",TEAL,pw-100);
+wrap(TT,y+95,"900 50px Nunito",DEEP,pw-120,64);
 y+=ph+85;
 ctr("pada",y,"italic 600 34px Nunito",INK);y+=78;
 ctr(fmtD(K.tarikh),y,"900 60px Nunito",DEEP);y+=210;
