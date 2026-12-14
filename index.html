@@ -113,6 +113,15 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 .facts b{display:block;font-size:13px;color:var(--teal2);text-transform:uppercase;letter-spacing:.04em}
 .facts span{font-size:22px;font-weight:900;line-height:1.2}
 .facts p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+h1.ctr{text-align:center}
+.docdl{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none}
+.docdl:hover{border-color:var(--teal2)}.docdl .ic{flex:none;width:46px;height:54px;border-radius:8px;background:#c0392b;color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center}
+.docdl b{display:block;color:var(--teal2)}.docdl small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35;margin-top:2px}.docdl.sm{margin:16px 0 0}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.foot .link{font-size:13px}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(4,30,30,.55);display:grid;place-items:center;padding:16px}.modal.hide{display:none}
+.mbox{background:var(--card);border-radius:18px;padding:22px 22px 8px;width:min(400px,100%);box-shadow:0 20px 50px rgba(0,0,0,.3)}.mbox h2{margin:0 0 6px}
+.ctrl #skip{color:var(--sun);font-size:13px}
 .terms li{position:relative}.tip{position:static;border-bottom:2px dotted var(--teal2);cursor:help;font-weight:800}
 .tip::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);background:#0b3b3c;color:#fff;font-size:13px;font-weight:700;line-height:1.35;padding:7px 11px;border-radius:9px;width:max-content;max-width:100%;opacity:0;transform:translateY(4px);transition:.15s;pointer-events:none;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .tip:hover::after,.tip:focus::after{opacity:1;transform:none}
@@ -147,24 +156,23 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <header><b>CME Dalam Talian PKDBP: Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak</b><div class="rail" id="rail"></div></header>
 <main>
 <section id="vIntro" class="card">
-<div class="hero3d" id="hero3d" aria-hidden="true"><small>Ketik kuman untuk membasuhnya</small></div>
-<h1>CME online Unit CDC, PKD Batang Padang</h1>
+<div class="hero3d" id="hero3d" aria-hidden="true"></div>
+<h1 class="ctr">CME online Unit CDC, PKD Batang Padang</h1>
 <div class="facts">
 <div><b>Anggaran masa</b><span>±30 minit</span><p>Video kira-kira 18 minit, kuiz kira-kira 10 minit.</p></div>
 <div><b>Komponen 1</b><span>5 video</span><p>A Basuh tangan · B Susu ibu dan susu perahan · C Susu formula · D Makanan bayi · E Gastroenteritis akut dan disenteri.</p></div>
 <div><b>Komponen 2</b><span>Kuiz 10 soalan</span><p>Dibuka selepas kelima-lima video ditonton hingga tamat.</p></div>
 <div><b>Sijil</b><span>Lulus 8/10</span><p>Hanya peserta yang menjawab sekurang-kurangnya 8 daripada 10 soalan dengan betul akan menerima sijil.</p></div>
 </div>
-<h2>Pemberitahuan</h2>
+<h2>Makluman</h2>
 <ol class="terms">
-<li>Tulis <span class="tip" tabindex="0" data-tip="Untuk cetakan nama pada sijil">nama penuh</span>.</li>
-<li>Masukkan <span class="tip" tabindex="0" data-tip="P&amp;C, untuk dokumentasi pihak penganjur sahaja">nombor telefon</span>.</li>
 <li>Video boleh ditonton mengikut turutan pilihan anda, tetapi tidak boleh dipercepat atau dilangkau. Anda <b>MESTI</b> menonton hingga habis semua video. Video akan berhenti sendiri jika anda menukar tab.</li>
 <li>Jika anda keluar sebelum selesai, masukkan nama dan nombor telefon yang sama untuk menyambung dari tempat anda berhenti.</li>
 <li>Selepas semua video selesai, anda boleh menonton semula mana-mana video sebelum menjawab kuiz.</li>
 <li>Kuiz boleh dijawab <b>maksimum dua kali</b>. Jika markah kurang daripada 8/10 pada cubaan pertama, cubaan kedua menggunakan set soalan yang baharu.</li>
 <li>Sijil boleh dimuat turun sebaik sahaja anda lulus.</li>
 </ol>
+<a class="docdl" href="dokumen/Pendidikan-Kesihatan-Gastroenteritis-Akut-Kanak-Kanak.pdf" download target="_blank" rel="noopener"><span class="ic" aria-hidden="true">PDF</span><span><b>Muat turun dokumen rujukan</b><small>Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak (13 muka surat, 1.8 MB)</small></span></a>
 <label class="agree"><input type="checkbox" id="setuju"> Saya faham dan bersetuju untuk menyertai CME ini.</label>
 <div class="row"><button class="btn" id="goReg" disabled>Teruskan</button></div>
 </section>
@@ -192,6 +200,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <p class="lead" id="homeLead">Pilih mana-mana video untuk ditonton. Kemajuan anda disimpan secara automatik.</p>
 <div class="strip3d" id="home3d" aria-hidden="true"></div>
 <div class="lessons" id="lessons"></div>
+<a class="docdl sm" href="dokumen/Pendidikan-Kesihatan-Gastroenteritis-Akut-Kanak-Kanak.pdf" download target="_blank" rel="noopener"><span class="ic" aria-hidden="true">PDF</span><span><b>Muat turun dokumen rujukan</b><small>Pendidikan Kesihatan Berkaitan Penyakit Gastroenteritis Akut Dalam Kalangan Kanak-Kanak (13 muka surat, 1.8 MB)</small></span></a>
 <div class="row"><button class="btn" id="goQuiz" disabled>Jawab kuiz</button><span class="note" id="quizNote">Kuiz dibuka selepas semua video selesai.</span></div>
 </section>
 
@@ -200,7 +209,7 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 <div class="scene" id="scene"><div><div class="kick" id="kick"></div><h2 id="sTitle"></h2><ul id="pts"></ul></div><div class="art" id="art"></div></div>
 <div class="cap" id="cap"></div>
 <video id="vid" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" preload="metadata"></video>
-<div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" id="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button><button id="fs" aria-label="Skrin penuh" title="Skrin penuh">⛶</button></div>
+<div class="ctrl"><button id="pp" aria-label="Main atau jeda">Jeda</button><div class="bar" id="bar" aria-hidden="true"><i id="barI"></i></div><span class="tm" id="tm">0:00 / 0:00</span><button id="vo" aria-label="Suara">Suara: -</button><button id="skip" class="hide" title="Langkau video (admin)">Langkau ⏭</button><button id="fs" aria-label="Skrin penuh" title="Skrin penuh">⛶</button></div>
 <div class="ov" id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="btn" id="ovB">Mula tonton</button></div></div>
 </div>
 <div class="row"><button class="btn alt" id="back">Kembali ke senarai video</button><span class="note" id="playNote">Jika anda keluar, video akan disambung dari tempat anda berhenti.</span></div>
@@ -220,6 +229,14 @@ input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-hei
 </div>
 <h2 style="margin-top:28px" id="revH">Semakan jawapan</h2><div id="review" class="card"></div>
 </section>
+<footer class="foot"><span>Unit Kawalan Penyakit Berjangkit, Pejabat Kesihatan Daerah Batang Padang</span><button type="button" class="link" id="admBtn">Log masuk admin</button></footer>
+<div class="modal hide" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admT"><form class="mbox" id="admForm" autocomplete="off">
+<h2 id="admT">Log masuk admin</h2>
+<label for="admU">Nama pengguna</label><input type="text" id="admU" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="admP">Kata laluan</label><input type="password" id="admP" autocomplete="off">
+<div class="err" id="admErr" role="alert"></div>
+<div class="row"><button class="btn" type="submit" id="admGo">Log masuk</button><button class="btn alt" type="button" id="admX">Batal</button></div>
+</form></div>
 </main>
 <script type="module" src="js/kuman3d.js"></script>
 
@@ -399,6 +416,19 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){pause("Vid
 window.addEventListener("pagehide",()=>{if(cur>=0&&!free&&S.p&&!$("vPlay").classList.contains("hide"))sync(TOPICS[cur].k,true)});
 $("back").addEventListener("click",()=>{if(fsOn()){ST.classList.remove("fs");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});fsUI()}if(playing)pause();playing=false;cancelAnimationFrame(raf);hush();V.pause();home()});
 
+
+/* admin */
+const ADM_KEY="cme-pkdbp-admin";let ADM=sessionStorage.getItem(ADM_KEY)||"";
+function admUI(){$("admBtn").textContent=ADM?"Admin aktif · Log keluar":"Log masuk admin";$("skip").classList.toggle("hide",!ADM||free||cur<0)}
+$("admBtn").addEventListener("click",()=>{if(ADM){ADM="";sessionStorage.removeItem(ADM_KEY);admUI();return}$("admErr").textContent="";$("admModal").classList.remove("hide");setTimeout(()=>$("admU").focus(),30)});
+$("admX").addEventListener("click",()=>{$("admModal").classList.add("hide");$("admP").value=""});
+$("admModal").addEventListener("click",e=>{if(e.target.id==="admModal")$("admX").click()});
+$("admForm").addEventListener("submit",e=>{e.preventDefault();const u=$("admU").value.trim(),pw=$("admP").value;if(!u||!pw){$("admErr").textContent="Sila isi nama pengguna dan kata laluan.";return}
+const b=$("admGo");b.disabled=true;b.textContent="Menyemak…";post("admin",{u,p:pw}).then(r=>{b.disabled=false;b.textContent="Log masuk";$("admP").value="";
+if(!r||!r.ok){$("admErr").textContent=r&&r.kod==="SALAH"?"Nama pengguna atau kata laluan salah.":NET;return}
+ADM=r.admin;sessionStorage.setItem(ADM_KEY,ADM);$("admModal").classList.add("hide");admUI()})});
+$("skip").addEventListener("click",()=>{if(!ADM||cur<0||free)return;if(vm()){maxT=V.duration||maxT}finish()});
+new MutationObserver(admUI).observe($("vPlay"),{attributes:true,attributeFilter:["class"]});admUI();
 /* muat skrin + skrin penuh */
 const ST=$("stage");
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement||ST.classList.contains("fs"))}

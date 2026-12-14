@@ -27,6 +27,7 @@ function doPost(e) {
   try {
     var body = JSON.parse(e.postData.contents);
     var d = body.data || {};
+    if (body.action === 'admin') { out = admin_(d); return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON); }
     var fn = { daftar: daftar, kemajuan: kemajuan, kuiz: kuiz, hantar: hantar }[body.action];
     out = fn ? withLock_(function () { return fn(d); }) : { ok: false, error: 'unknown action' };
   } catch (err) { out = { ok: false, error: String(err && err.message || err) }; }
@@ -102,6 +103,15 @@ function tel_(t) {
   if (d.indexOf('60') === 0) d = '0' + d.slice(2);
   if (!/^0\d{8,10}$/.test(d)) throw new Error('TEL');
   return d;
+}
+
+/* Log masuk admin: cincang SHA-256 bagi "nama|kata laluan" disimpan dalam Script Properties (ADMIN_HASH), bukan dalam kod. */
+function hex_(b) { return b.map(function (x) { var h = ((x + 256) % 256).toString(16); return h.length < 2 ? '0' + h : h; }).join(''); }
+function admin_(d) {
+  var want = PropertiesService.getScriptProperties().getProperty('ADMIN_HASH');
+  var got = hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(d.u || '').trim() + '|' + String(d.p || ''), Utilities.Charset.UTF_8));
+  if (!want || got !== want) { Utilities.sleep(1500); return { ok: false, kod: 'SALAH' }; }
+  return { ok: true, admin: hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, secret_() + '|admin')).slice(0, 24) };
 }
 
 function nameKey_(n) { return String(n || '').toLowerCase().replace(/\b(binti|bin|bt|b|a\/l|a\/p|al|ap)\b\.?/g, ' ').replace(/[^a-z0-9]/g, ''); }
